@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수열 출제실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root{
+  --paper:#FCFCFB; --sheet:#FFFFFF; --ink:#000000; --ink-2:#3B3B3B; --ink-3:#6B6B6B;
+  --rule:#D9D9D5; --rule-2:#ECECE8;
+  --omr:#C8325C; --omr-line:#E9A3B6; --omr-band:#FBEAEF;
+  --t-rec:#2F5BC4; --t-ap:#C98410; --t-sum:#139078; --t-gp:#7B4CC2; --t-sn:#C2416B; --t-ind:#6E7F2A;
+  --ok:#137A4B; --warn:#9A5B00; --bad:#B3261E;
+  --serif:"Nanum Myeongjo","Batang",serif;
+  --sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1B1C1F; --sheet:#232428; --ink:#F2F2F0; --ink-2:#C9C9C5; --ink-3:#96968F;
+    --rule:#3A3B40; --rule-2:#2C2D31;
+    --omr:#EC7A96; --omr-line:#7A3B4C; --omr-band:#2B2126;
+    --t-rec:#5A82E0; --t-ap:#BF8424; --t-sum:#2BA88C; --t-gp:#9373D8; --t-sn:#D35A84; --t-ind:#86993A;
+    --ok:#4CC38A; --warn:#E3A23B; --bad:#F07A70;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1B1C1F; --sheet:#232428; --ink:#F2F2F0; --ink-2:#C9C9C5; --ink-3:#96968F;
+  --rule:#3A3B40; --rule-2:#2C2D31;
+  --omr:#EC7A96; --omr-line:#7A3B4C; --omr-band:#2B2126;
+  --t-rec:#5A82E0; --t-ap:#BF8424; --t-sum:#2BA88C; --t-gp:#9373D8; --t-sn:#D35A84; --t-ind:#86993A;
+  --ok:#4CC38A; --warn:#E3A23B; --bad:#F07A70;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--t-rec);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+
+/* masthead: the exam-paper header */
+.mast{padding-top:28px}
+.mast-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.mast small{display:block;font-family:var(--serif);font-size:15px;color:var(--ink-2);letter-spacing:.02em}
+.mast h1{margin:4px 0 0;font-family:var(--serif);font-weight:800;font-size:40px;line-height:1.1;letter-spacing:.18em;white-space:nowrap}
+.mast-box{border:2px solid var(--ink);padding:6px 14px;font-family:var(--serif);font-weight:700;text-align:center;min-width:120px;line-height:1.35}
+.mast-box b{display:block;font-size:20px}
+.mast-box span{font-size:13px;font-weight:400;color:var(--ink-2)}
+@media (max-width:640px){
+  .mast{padding-top:20px}
+  .mast small{font-size:13px}
+  .mast h1{font-size:28px;letter-spacing:.08em}
+  .mast-row{gap:12px}
+  .mast-box{min-width:0;padding:4px 10px}
+  .mast-box b{font-size:16px}
+}
+.mast-rule{margin-top:14px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:5px}
+nav.tabs{display:flex;gap:4px;margin-top:4px;border-bottom:1px solid var(--rule);overflow-x:auto}
+nav.tabs button{background:none;border:0;padding:12px 16px 10px;font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink-3);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+section.view{display:none;padding:24px 0 64px}
+section.view.on{display:block}
+h2{font-family:var(--serif);font-weight:800;font-size:22px;margin:0 0 4px}
+h3{font-family:var(--serif);font-weight:700;font-size:17px;margin:0 0 8px}
+p.lede{margin:0 0 16px;color:var(--ink-2);max-width:68ch}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--sheet);padding:6px 12px;border-radius:3px;cursor:pointer;font-size:14px}
+.btn:hover{background:var(--rule-2)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{opacity:.88}
+.btn.ghost{border-color:var(--rule)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+input[type=text],input[type=number],select,textarea{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:6px 8px;min-width:0}
+input[type=number]{width:84px}
+textarea{width:100%;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:3px 10px 3px 6px;font-size:13px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.45}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+
+/* ---------- atlas ---------- */
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media (max-width:1000px){.atlas{grid-template-columns:minmax(0,1fr)}}
+.atlas-tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
+.sheet-wrap{overflow-x:auto;border:1px solid var(--omr-line);background:var(--sheet);border-radius:4px;padding:14px 14px 10px}
+table.omr{border-collapse:separate;border-spacing:0;font-family:var(--serif)}
+table.omr th{font-weight:700;color:var(--omr);font-size:12px;text-align:center;padding:0}
+table.omr thead tr.y th{font-size:13px;padding:2px 0 3px;border-bottom:1px solid var(--omr-line)}
+table.omr thead tr.e th{padding:4px 0 6px;font-weight:400}
+table.omr th.no{background:var(--omr-band);width:38px;font-size:13px;border-right:1px solid var(--omr-line)}
+table.omr td{padding:2px 3px;text-align:center}
+table.omr .gs{border-left:1px solid var(--omr-line)}
+table.omr tbody+tbody tr:first-child>*{border-top:6px solid transparent}
+table.omr tbody.short tr:first-child>*{border-top:14px solid transparent}
+table.omr tbody.short tr:first-child th.no{position:relative}
+.cell{width:22px;height:30px;border-radius:11px/15px;border:1.5px solid var(--omr-line);background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:11px;font-weight:600;color:#fff;line-height:1}
+.cell:hover{border-color:var(--omr)}
+.cell.on{border-color:var(--c);background:var(--c)}
+.cell.memo{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px);color:var(--ink)}
+.cell.memo span{background:var(--sheet);border-radius:3px;padding:0 1px}
+.cell.sel{outline:2px solid var(--ink);outline-offset:2px}
+.cell.dim{opacity:.18}
+.sheet-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12px;color:var(--ink-3)}
+.sheet-key i{display:inline-block;width:12px;height:16px;border-radius:6px/8px;vertical-align:-3px;margin-right:5px;border:1.5px solid var(--ink-3)}
+.sheet-key i.f{background:var(--ink-3)}
+.sheet-key i.h{background:repeating-linear-gradient(135deg,var(--ink-3) 0 2px,transparent 2px 4px)}
+
+.detail{position:sticky;top:16px;border-left:3px solid var(--ink);padding:4px 0 4px 18px}
+@media (max-width:1000px){.detail{position:static}}
+.detail h3{font-size:20px;margin-bottom:6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.badge{font-size:12px;border:1px solid var(--rule);border-radius:3px;padding:1px 7px;display:inline-flex;align-items:center;gap:5px}
+.badge.ok{border-color:var(--ok);color:var(--ok)}
+.badge.memo{border-color:var(--warn);color:var(--warn)}
+.detail p{margin:0 0 10px;font-family:var(--serif);font-size:16px;line-height:1.75}
+.detail .tags{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.detail .ref{font-size:13px;word-break:break-all}
+.detail .ref a{color:var(--t-rec)}
+.notes{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px}
+.notes li{font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+@media (max-width:820px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--sans);font-size:11px;fill:var(--ink-3)}
+.chart .axis{stroke:var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2);margin:4px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--sheet);border:1px solid var(--ink);border-radius:3px;padding:6px 9px;font-size:12px;line-height:1.45;max-width:260px;display:none;box-shadow:2px 2px 0 var(--rule)}
+
+/* ---------- workshop ---------- */
+.work{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:1000px){.work{grid-template-columns:minmax(0,1fr)}}
+.editor{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:16px}
+.editor fieldset{border:0;padding:0;margin:0 0 18px}
+.editor legend{font-family:var(--serif);font-weight:700;font-size:16px;padding:0;margin-bottom:8px}
+.recprev{padding:10px 4px;min-height:64px;overflow-x:auto;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);margin-bottom:10px}
+.piece{display:grid;grid-template-columns:22px 1fr 1fr 28px;gap:6px;align-items:center;margin-bottom:8px}
+.piece .mk{width:18px;height:18px}
+.piece select,.piece input{width:100%}
+.piece .sub{grid-column:2 / 4;display:flex;gap:6px}
+.piece .sub input{flex:1}
+.piece .err{grid-column:2 / 5;color:var(--bad);font-size:12px}
+.xbtn{border:0;background:none;cursor:pointer;color:var(--ink-3);font-size:18px;line-height:1}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.seg button{border:0;background:var(--sheet);padding:5px 12px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.subtabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:16px;overflow-x:auto}
+.subtabs button{background:none;border:0;padding:8px 14px;cursor:pointer;color:var(--ink-3);border-bottom:2px solid transparent;font-weight:500;white-space:nowrap}
+.subtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.stat-line{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin:0 0 12px}
+.stat-line b{font-weight:600}
+.flag{font-size:13px;padding:6px 10px;border-left:3px solid var(--warn);background:var(--rule-2);margin:0 0 10px}
+.flag.bad{border-left-color:var(--bad)}
+.flag.ok{border-left-color:var(--ok)}
+.flag.info{border-left-color:var(--rule);background:none;color:var(--ink-3)}
+.plot svg{width:100%;height:auto;display:block;background:var(--sheet);border:1px solid var(--rule);border-radius:4px}
+.plot text{font-family:var(--sans);font-size:11px;fill:var(--ink-3)}
+.terms{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;font-variant-numeric:tabular-nums}
+.terms span{border:1px solid var(--rule);border-radius:3px;padding:1px 6px;font-size:13px;background:var(--sheet)}
+.terms span sub{font-size:10px;color:var(--ink-3)}
+.tree-wrap{overflow:auto;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;max-height:640px}
+.tree-wrap text{font-family:var(--sans);font-size:11px;fill:var(--ink-2)}
+.shape-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);margin:8px 0}
+.shape-key span{display:inline-flex;align-items:center;gap:6px}
+
+/* the exam paper */
+.paper{background:var(--sheet);border:1px solid var(--rule);border-radius:2px;padding:28px 32px;max-width:640px;font-family:var(--serif);font-size:16.5px;line-height:1.95}
+@media (max-width:640px){.paper{padding:20px 16px}}
+.q{display:grid;grid-template-columns:auto 1fr;gap:0 8px}
+.qno{font-weight:800;font-size:18px}
+.qbody .katex-display{margin:.7em 0}
+.pts{white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:6px 14px;margin-top:14px}
+@media (max-width:520px){.choices{grid-template-columns:repeat(3,auto)}}
+.key{margin-top:18px;max-width:640px}
+.key table{border-collapse:collapse;width:100%;font-size:14px}
+.key td,.key th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.key th{font-weight:600;color:var(--ink-2);font-size:13px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--rule-2);border-radius:3px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;margin:4px 0 10px}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+table.list{border-collapse:collapse;width:100%;font-size:14px}
+table.list th,table.list td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+table.list th{font-weight:600;color:var(--ink-2);font-size:13px;position:sticky;top:0;background:var(--paper)}
+table.list tr.click{cursor:pointer}
+table.list tr.click:hover td{background:var(--rule-2)}
+.scroll{overflow:auto;max-height:520px;border:1px solid var(--rule);border-radius:4px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* data */
+.data{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+@media (max-width:1000px){.data{grid-template-columns:minmax(0,1fr)}}
+.form{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:16px;display:grid;gap:10px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.form input,.form select{width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:3px;font-size:14px;display:none;z-index:60}
+@media (prefers-reduced-motion:no-preference){
+  .cell{transition:transform .12s}
+  .cell:active{transform:scale(.9)}
+}
+</style>
+</head>
+<body>
+<header class="wrap mast">
+  <div class="mast-row">
+    <div>
+      <small>평가원 수학Ⅰ 수열 문항 분석과 제작</small>
+      <h1>수열 출제실</h1>
+    </div>
+    <div class="mast-box" id="mastBox" aria-live="polite"></div>
+  </div>
+  <div class="mast-rule"></div>
+  <nav class="tabs" role="tablist" aria-label="화면">
+    <button role="tab" aria-selected="true" data-view="atlas">기출 지도</button>
+    <button role="tab" aria-selected="false" data-view="work">제작실</button>
+    <button role="tab" aria-selected="false" data-view="data">데이터</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- ===== ATLAS ===== -->
+  <section class="view on" id="v-atlas" role="tabpanel">
+    <div class="atlas">
+      <div>
+        <h2>어느 자리에 어떤 수열이 나왔나</h2>
+        <p class="lede">답안지 한 줄이 시험 하나입니다. 칠해진 칸이 수열 문항이고, 빗금 칸은 아직 원문으로 확인하지 않은 기록입니다. 빈 칸을 누르면 그 자리에 기록을 추가합니다.</p>
+        <div class="atlas-tools">
+          <div class="chips" id="typeChips" aria-label="유형 걸러 보기"></div>
+          <label class="small"><input type="checkbox" id="onlyChecked"> 출처 확인된 기록만</label>
+        </div>
+        <div class="sheet-wrap"><table class="omr" id="omr"></table>
+          <div class="sheet-key"><span><i class="f"></i>출처 확인</span><span><i class="h"></i>기억 기반, 확인 필요</span><span><i></i>기록 없음</span><span>1–15 객관식, 16–22 단답형</span></div>
+        </div>
+        <div class="charts">
+          <div class="chart"><h3>학년도별 수열 문항 수</h3><div class="legend" id="lg1"></div><div id="ch1"></div></div>
+          <div class="chart"><h3>문항 번호별 출현</h3><div class="legend" id="lg2"></div><div id="ch2"></div></div>
+        </div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ===== WORKSHOP ===== -->
+  <section class="view" id="v-work" role="tabpanel">
+    <div class="work">
+      <form class="editor" id="editor" onsubmit="return false">
+        <fieldset>
+          <legend>점화식</legend>
+          <div class="row" style="margin-bottom:10px">
+            <label class="f" style="flex:1">구조 불러오기
+              <select id="preset"></select></label>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <span class="small muted">항의 범위</span>
+            <div class="seg" id="domainSeg">
+              <button type="button" data-d="nat">자연수</button><button type="button" data-d="int">정수</button><button type="button" data-d="real">실수</button>
+            </div>
+          </div>
+          <div class="recprev" id="recPrev"></div>
+          <div id="pieces"></div>
+          <button type="button" class="btn ghost" id="addPiece">조건 추가</button>
+          <p class="small muted" style="margin:8px 0 0">식에는 <code>a</code>(=a<sub>n</sub>)와 <code>n</code>을 씁니다. 예: <code>2^a</code>, <code>a/2</code>, <code>3a+1</code>, <code>abs(a)-2</code>. 위에서부터 처음 맞는 조건이 쓰입니다.</p>
+        </fieldset>
+        <fieldset>
+          <legend>조건과 묻는 것</legend>
+          <div class="row" style="margin-bottom:10px">
+            <label class="f">조건
+              <select id="condKind">
+                <option value="ak">a_k = c</option>
+                <option value="ak2">a_k + a_(k+1) = c</option>
+                <option value="Sk">Σ a_n (n=1..k) = c</option>
+                <option value="fixed">a_1 = p 로 고정</option>
+                <option value="custom">직접 입력</option>
+              </select></label>
+            <label class="f" id="fk">k<input type="number" id="condK" min="1" max="60"></label>
+            <label class="f" id="fc">c<input type="text" id="condC" style="width:72px"></label>
+          </div>
+          <div id="customBox" class="row" style="margin-bottom:10px">
+            <label class="f" style="flex:1">판정식 (a(k), S(k) 사용)<input type="text" id="custExpr" placeholder="a(6)+a(7)==3"></label>
+            <label class="f" style="flex:1">문제에 쓸 표기 (TeX)<input type="text" id="custTex" placeholder="a_6+a_7=3"></label>
+            <label class="f">계산할 항 수<input type="number" id="custK" min="1" max="60"></label>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <label class="f">묻는 것
+              <select id="ask"></select></label>
+            <label class="f" id="fm">m<input type="number" id="askM" min="1" max="2000"></label>
+          </div>
+          <div class="row" id="rangeBox">
+            <label class="f">a₁ 탐색 시작<input type="text" id="lo" style="width:84px"></label>
+            <label class="f">끝<input type="text" id="hi" style="width:96px"></label>
+            <label class="f" id="fstep">간격<input type="text" id="step" style="width:72px"></label>
+          </div>
+          <label class="small" style="display:block;margin-top:8px"><input type="checkbox" id="rangeInText"> 탐색 범위를 문제의 첫째항 조건으로 쓰기</label>
+        </fieldset>
+        <fieldset>
+          <legend>문항 형식</legend>
+          <div class="row">
+            <label class="f">번호<input type="number" id="qno" min="1" max="22"></label>
+            <label class="f">배점<select id="qpts"><option>3</option><option>4</option></select></label>
+            <label class="f">형식<select id="qfmt"><option value="mc">5지선다</option><option value="sa">단답형</option></select></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div>
+        <div class="subtabs" role="tablist" aria-label="제작 화면">
+          <button role="tab" aria-selected="true" data-pane="graph">수열 그래프</button>
+          <button role="tab" aria-selected="false" data-pane="tree">가지 나무</button>
+          <button role="tab" aria-selected="false" data-pane="paper">문제지</button>
+          <button role="tab" aria-selected="false" data-pane="sweep">변형 탐색</button>
+        </div>
+        <div id="flags"></div>
+
+        <div class="pane on" id="p-graph">
+          <div class="row" style="margin-bottom:12px">
+            <label class="f">a₁<input type="text" id="g_a1" style="width:96px"></label>
+            <label class="f">항 수<input type="number" id="g_N" min="2" max="80"></label>
+            <label class="small"><input type="checkbox" id="g_log"> 로그 눈금</label>
+            <label class="small"><input type="checkbox" id="g_over" checked> 조건 만족 후보 겹쳐 보기</label>
+          </div>
+          <div class="shape-key" id="shapeKey"></div>
+          <div class="plot" id="plot"></div>
+          <div class="terms" id="terms"></div>
+        </div>
+
+        <div class="pane" id="p-tree">
+          <p class="lede">조건을 만족하는 모든 a₁에서 출발한 길을 겹쳐 그렸습니다. 오른쪽 끝이 조건이 걸린 항이고, 왼쪽 열의 붉은 고리가 답이 되는 a₁ 후보입니다. 선 모양은 그 항에서 쓰인 조건입니다.</p>
+          <div class="stat-line" id="treeStats"></div>
+          <div class="shape-key" id="shapeKey2"></div>
+          <div class="tree-wrap" id="tree"></div>
+        </div>
+
+        <div class="pane" id="p-paper">
+          <div class="paper" id="paper"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn primary" id="saveMine">내 문항에 저장</button>
+            <button class="btn" id="copyTex">LaTeX 복사</button>
+          </div>
+          <div class="key" id="answerKey"></div>
+          <div class="key">
+            <h3>한글(HWP) 수식 조각</h3>
+            <p class="small muted" style="margin:0 0 8px">수식 편집기에 붙여 넣는 스크립트입니다. 자동 변환이라 붙여 넣은 뒤 모양을 한 번 확인하세요.</p>
+            <div id="hwp"></div>
+          </div>
+        </div>
+
+        <div class="pane" id="p-sweep">
+          <p class="lede">지금 점화식에서 k와 c를 바꿔 가며 답이 깔끔하게 떨어지는 조합을 찾습니다. 행을 누르면 그 조건이 문제지에 들어갑니다.</p>
+          <div class="row" style="margin-bottom:12px">
+            <label class="f">조건 꼴<select id="sw_kind"><option value="ak">a_k = c</option><option value="ak2">a_k + a_(k+1) = c</option></select></label>
+            <label class="f">k 부터<input type="number" id="sw_k1" value="4"></label>
+            <label class="f">까지<input type="number" id="sw_k2" value="8"></label>
+            <label class="f">c 부터<input type="number" id="sw_c1" value="1"></label>
+            <label class="f">까지<input type="number" id="sw_c2" value="20"></label>
+            <label class="f">후보 수 최소<input type="number" id="sw_n1" value="3"></label>
+            <label class="f">최대<input type="number" id="sw_n2" value="8"></label>
+            <label class="small"><input type="checkbox" id="sw_sa" checked> 합이 1–999 자연수</label>
+            <button class="btn primary" id="runSweep">탐색</button>
+          </div>
+          <div id="sweepOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA ===== -->
+  <section class="view" id="v-data" role="tabpanel">
+    <div class="data">
+      <div>
+        <h2>기출 기록</h2>
+        <p class="lede">기출 지도와 그래프는 이 표에서 그려집니다. 기본 기록은 보도 자료로 확인한 것과 기억에 기댄 것이 섞여 있으니, 원문과 대조해 고쳐 쓰세요. 수정한 내용은 이 브라우저에 저장됩니다.</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn" id="exportBtn">JSON 내보내기</button>
+          <label class="btn" style="cursor:pointer">JSON 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+          <button class="btn danger" id="resetBtn">기본 기록으로 되돌리기</button>
+        </div>
+        <div class="scroll"><table class="list" id="dbTable"></table></div>
+
+        <h3 style="margin-top:28px">한꺼번에 입력</h3>
+        <p class="small muted" style="margin:0 0 6px">한 줄에 한 문항: <code>학년도, 시험(6/9/수능), 번호, 배점, 유형, 태그/태그, 구조 요약</code>. 유형은 귀납, 등차, 시그마, 등비, 합과일반항, 귀납법 중 하나.</p>
+        <textarea id="bulk" rows="5" placeholder="2025, 9, 15, 4, 귀납, 홀짝 분기/역추적, a_k 값으로 첫째항 후보를 모두 찾는 구조"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="bulkBtn">줄마다 기록 추가</button><span class="small" id="bulkMsg"></span></div>
+
+        <h3 style="margin-top:28px">내 문항</h3>
+        <div id="mine"></div>
+      </div>
+      <div>
+        <form class="form" id="entryForm" onsubmit="return false">
+          <h3 id="formTitle" style="margin:0">기록 추가</h3>
+          <div class="three">
+            <label class="f">학년도<input type="number" name="year" min="1994" max="2040" required></label>
+            <label class="f">시험<select name="exam"><option value="6">6월</option><option value="9">9월</option><option value="수능">수능</option></select></label>
+            <label class="f">번호<input type="number" name="no" min="1" max="30" required></label>
+          </div>
+          <div class="two">
+            <label class="f">배점<select name="pts"><option>2</option><option>3</option><option selected>4</option></select></label>
+            <label class="f">유형<select name="type" id="typeSel"></select></label>
+          </div>
+          <label class="f">태그 (쉼표로 구분)<input type="text" name="tags"></label>
+          <label class="f">구조 요약<textarea name="summary" rows="4"></textarea></label>
+          <div class="two">
+            <label class="f">정답<input type="text" name="answer"></label>
+            <label class="f">출처 상태<select name="src"><option value="checked">출처 확인</option><option value="memory">확인 필요</option></select></label>
+          </div>
+          <label class="f">출처 설명<input type="text" name="refLabel"></label>
+          <label class="f">출처 링크<input type="text" name="ref" placeholder="https://"></label>
+          <div class="row"><button class="btn primary" id="saveEntry">기록 저장</button><button class="btn ghost" type="button" id="clearForm">새 기록</button><button class="btn danger" type="button" id="delEntry" hidden>이 기록 삭제</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   1. Reference data
+   ========================================================= */
+const TYPES = [
+  {id:'rec', name:'귀납적 정의·규칙성', glyph:'귀', alias:['귀납','점화','귀납적정의','규칙','rec']},
+  {id:'ap',  name:'등차수열', glyph:'차', alias:['등차','ap']},
+  {id:'sum', name:'Σ 계산', glyph:'Σ', alias:['시그마','합','sum','σ']},
+  {id:'gp',  name:'등비수열', glyph:'비', alias:['등비','gp']},
+  {id:'sn',  name:'합과 일반항', glyph:'S', alias:['합과일반항','sn','s_n']},
+  {id:'ind', name:'수학적 귀납법', glyph:'법', alias:['귀납법','수학적귀납법','ind']},
+];
+const T = Object.fromEntries(TYPES.map(t=>[t.id,t]));
+const EXAMS = ['6','9','수능'];
+const EXAM_LABEL = {'6':'6월','9':'9월','수능':'수능'};
+
+// Seed: "checked" = confirmed in press coverage (link kept); "memory" = from recollection, verify against the paper.
+const SEED = [
+  {year:2023, exam:'수능', no:15, pts:4, type:'rec', tags:['조건 분기','항 추론','최댓값·최솟값'], summary:'귀납적으로 정의된 수열에서 주어진 조건으로 항을 추론하고, 가능한 값의 최댓값과 최솟값을 구하는 구조. 공통 고난도 문항으로 분석됨.', answer:'⑤', src:'checked', refLabel:'베리타스알파 2023 수능 고난도 문항 분석', ref:'https://www.veritas-a.com/news/articleView.html?idxno=436835'},
+  {year:2024, exam:'수능', no:15, pts:4, type:'rec', tags:['첫째항 자연수','규칙성 추론','역추적'], summary:'첫째항이 자연수인 귀납적 정의 수열에서 규칙성을 추론하는 문항. 공통과목 변별 문항으로 꼽힘.', answer:'', src:'checked', refLabel:'2024 수능 분석 보도 (검색 요약으로 확인, 원문 링크 미기록)', ref:''},
+  {year:2024, exam:'6', no:15, pts:4, type:'rec', tags:['부호 분기','미지수 k 경우 분류'], summary:'a_n이 0 이하인지 양수인지에 따라 식이 갈리는 귀납적 정의. 미지수 k의 값에 따라 경우를 나누어 추론.', answer:'', src:'checked', refLabel:'사오수학 2024학년도 6월 15번 해설', ref:'https://class.saomath.com/2024%ED%95%99%EB%85%84%EB%8F%84-6%EC%9B%94-%ED%8F%89%EA%B0%80%EC%9B%90-%EB%AA%A8%EC%9D%98%EA%B3%A0%EC%82%AC-15%EB%B2%88/'},
+  {year:2026, exam:'수능', no:16, pts:3, type:'rec', tags:['단답형','귀납적 정의'], summary:'수열의 귀납적 정의를 이해하는지 묻는 단답형 문항. 수열이 15번이 아닌 16번에 배치됨.', answer:'', src:'checked', refLabel:'세계일보 2026 수능 수학 출제 분석', ref:'https://www.segye.com/newsView/20251113511651'},
+  {year:2027, exam:'수능', no:22, pts:4, type:'rec', tags:['반복 규칙','다중 조건','공통 마지막 문항'], summary:'수열에서 반복되는 규칙을 찾은 뒤 여러 조건을 적용하는 공통 22번. 종로학원과 이투스가 15·21번과 함께 어려운 문항으로 꼽음.', answer:'', src:'checked', refLabel:'위키트리 2027 수능 수학 난이도 분석', ref:'https://www.wikitree.co.kr/articles/1176042'},
+  {year:2022, exam:'수능', no:12, pts:4, type:'gp', tags:['절댓값 점화','부호 선택','합 조건'], summary:'|a_{n+1}| = 2|a_n|처럼 크기만 정해진 수열에서 합 조건으로 각 항의 부호를 결정하는 구조.', answer:'', src:'memory', refLabel:'기억 기반: 번호와 세부 조건 확인 필요', ref:''},
+  {year:2022, exam:'수능', no:18, pts:3, type:'sum', tags:['Σ 성질','미지수 결정'], summary:'Σ의 성질로 식 안의 미지수를 구하는 단답형.', answer:'', src:'memory', refLabel:'기억 기반: 확인 필요', ref:''},
+  {year:2023, exam:'수능', no:13, pts:4, type:'ap', tags:['부분분수','망원합'], summary:'등차수열 조건과 분수꼴 합(망원합)을 결합한 구조.', answer:'', src:'memory', refLabel:'기억 기반: 번호 확인 필요', ref:''},
+  {year:2023, exam:'수능', no:18, pts:3, type:'sum', tags:['Σ 성질'], summary:'Σ의 선형성으로 값을 구하는 단답형.', answer:'', src:'memory', refLabel:'기억 기반: 확인 필요', ref:''},
+  {year:2024, exam:'수능', no:18, pts:3, type:'sum', tags:['Σ 성질'], summary:'Σ의 성질을 이용한 계산 단답형.', answer:'', src:'memory', refLabel:'기억 기반: 확인 필요', ref:''},
+];
+const NOTES = [
+  {year:2025, exam:'수능', text:'공통 15번은 수학Ⅱ(미분가능성) 문항으로 보도됨. 15번이 늘 수열 자리는 아님.'},
+  {year:2026, exam:'수능', text:'수열(귀납적 정의)이 단답형 16번으로 이동. 22번은 지수·로그 그래프 문항.'},
+  {year:2027, exam:'수능', text:'공통 22번이 수열(반복 규칙). 어려운 문항으로 15·21·22번이 함께 꼽힘.'},
+];
+
+/* =========================================================
+   2. Storage
+   ========================================================= */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const uid = () => Math.random().toString(36).slice(2,10);
+let DB = store.get('seq.db.v1', null) || SEED.map(x=>({...x, id:uid()}));
+let MINE = store.get('seq.mine.v1', []);
+const saveDB = () => { store.set('seq.db.v1', DB); renderMast(); };
+const saveMine = () => store.set('seq.mine.v1', MINE);
+
+/* =========================================================
+   3. Helpers
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const typeColor = id => `var(--t-${id})`;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display='none',1800); }
+function tex(el, src, display=false){
+  if(window.katex){ try{ katex.render(src, el, {throwOnError:false, displayMode:display}); return; }catch(e){} }
+  el.textContent = src;
+}
+function texHTML(src, display=false){
+  if(window.katex){ try{ return katex.renderToString(src,{throwOnError:false, displayMode:display}); }catch(e){} }
+  return `<code>${esc(src)}</code>`;
+}
+const tip = {
+  show(html, ev){ const t=$('#tip'); t.innerHTML=html; t.style.display='block'; this.move(ev); },
+  move(ev){ const t=$('#tip'); const x=Math.min(ev.clientX+14, innerWidth-t.offsetWidth-8); const y=Math.min(ev.clientY+14, innerHeight-t.offsetHeight-8); t.style.left=x+'px'; t.style.top=y+'px'; },
+  hide(){ $('#tip').style.display='none'; }
+};
+function toFrac(x, maxDen=1000){
+  if(!isFinite(x)) return null;
+  const sign = x<0?-1:1; x=Math.abs(x);
+  let h1=1,h0=0,k1=0,k0=1,b=x;
+  for(let i=0;i<32;i++){
+    const a=Math.floor(b); const h2=a*h1+h0, k2=a*k1+k0;
+    if(k2>maxDen) break;
+    h0=h1;h1=h2;k0=k1;k1=k2;
+    if(Math.abs(x-h1/k1)<1e-9) return [sign*h1,k1];
+    b=1/(b-a); if(!isFinite(b)) break;
+  }
+  return Math.abs(x-h1/k1)<1e-9 ? [sign*h1,k1] : null;
+}
+const isInt = x => Math.abs(x-Math.round(x))<1e-9;
+function fmt(x){
+  if(x===undefined||x===null||Number.isNaN(x)) return '–';
+  if(!isFinite(x)) return x>0?'∞':'−∞';
+  if(isInt(x)){ const r=Math.round(x); return Math.abs(r)>=1e9? r.toExponential(3) : String(r); }
+  const f=toFrac(x); if(f) return `${f[0]}/${f[1]}`;
+  return (+x.toPrecision(6)).toString();
+}
+function numTex(x){
+  if(typeof x==='string') x = parseNum(x);
+  if(isInt(x)) return String(Math.round(x));
+  const f=toFrac(x); if(f) return (f[0]<0?'-':'')+`\\frac{${Math.abs(f[0])}}{${f[1]}}`;
+  return (+x.toPrecision(6)).toString();
+}
+function parseNum(s){
+  s=String(s).trim();
+  if(/^-?\d+(\.\d+)?\s*\/\s*-?\d+(\.\d+)?$/.test(s)){ const [p,q]=s.split('/').map(Number); return p/q; }
+  const v=Number(s); return v;
+}
+// Korean particle after a number as read aloud: 영 일 이 삼 사 오 육 칠 팔 구
+function josa(x, afterCons, afterVowel){
+  let s;
+  if(typeof x==='number'){ if(isInt(x)) s=String(Math.abs(Math.round(x))); else { const f=toFrac(x); s=f?String(Math.abs(f[0])):String(x); } }
+  else { s=String(x); const m=s.match(/^-?(\d+)\/\d+$/); if(m) s=m[1]; }
+  const last=s.slice(-1);
+  const cons={'0':1,'1':1,'2':0,'3':1,'4':0,'5':0,'6':1,'7':1,'8':1,'9':0};
+  if(last in cons) return cons[last]?afterCons:afterVowel;
+  return afterCons;
+}
+function niceTicks(min,max,count=5){
+  if(min===max){ min-=1; max+=1; }
+  const span=max-min, step0=span/count, mag=10**Math.floor(Math.log10(step0)), err=step0/mag;
+  const step=(err>=7.5?10:err>=3.5?5:err>=1.5?2:1)*mag;
+  const out=[]; for(let v=Math.ceil(min/step)*step; v<=max+step*1e-9; v+=step) out.push(+v.toPrecision(12));
+  return out;
+}
+
+/* =========================================================
+   4. Masthead + tabs
+   ========================================================= */
+function renderMast(){
+  const n=DB.length, c=DB.filter(d=>d.src==='checked').length;
+  $('#mastBox').innerHTML = `<b>기출 ${n}</b><span>출처 확인 ${c}</span>`;
+}
+$$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showView(v){
+  $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.view===v));
+  $$('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  if(v==='work') renderWork();
+  if(v==='data') renderData();
+}
+
+/* =========================================================
+   5. Atlas (OMR sheet)
+   ========================================================= */
+let atlasFilter = new Set(TYPES.map(t=>t.id));
+let selected = null; // {year,exam,no}
+function years(){
+  const ys = DB.map(d=>d.year).filter(y=>y>=2022);
+  const max = Math.max(2027, ...ys);
+  const out=[]; for(let y=2022;y<=max;y++) out.push(y); return out;
+}
+function findEntry(y,e,n){ return DB.find(d=>d.year===y && d.exam===e && d.no===n); }
+
+function renderChips(){
+  const box=$('#typeChips'); box.innerHTML='';
+  TYPES.forEach(t=>{
+    const b=document.createElement('button'); b.className='chip'; b.type='button';
+    b.setAttribute('aria-pressed', atlasFilter.has(t.id));
+    b.innerHTML=`<span class="sw" style="background:${typeColor(t.id)}"></span>${esc(t.name)}`;
+    b.onclick=()=>{ atlasFilter.has(t.id)?atlasFilter.delete(t.id):atlasFilter.add(t.id); if(!atlasFilter.size) TYPES.forEach(x=>atlasFilter.add(x.id)); renderAtlas(); };
+    box.appendChild(b);
+  });
+}
+$('#onlyChecked').addEventListener('change', ()=>renderAtlas());
+
+function renderOMR(){
+  const ys=years(), only=$('#onlyChecked').checked;
+  let h='<thead><tr class="y"><th class="no" rowspan="2">문항</th>';
+  ys.forEach(y=>h+=`<th colspan="3" class="gs">${y}</th>`);
+  h+='</tr><tr class="e">';
+  ys.forEach(()=>EXAMS.forEach((e,i)=>h+=`<th class="${i===0?'gs':''}">${EXAM_LABEL[e]}</th>`));
+  h+='</tr></thead>';
+  const groups=[[1,5],[6,10],[11,15],[16,22]];
+  groups.forEach(([a,b],gi)=>{
+    h+=`<tbody class="${gi===3?'short':''}">`;
+    for(let no=a;no<=b;no++){
+      h+=`<tr><th class="no" scope="row">${no}</th>`;
+      ys.forEach(y=>EXAMS.forEach((e,i)=>{
+        const d=findEntry(y,e,no);
+        const isSel = selected && selected.year===y && selected.exam===e && selected.no===no;
+        let cls='cell', style='', inner='', label=`${y}학년도 ${EXAM_LABEL[e]} ${no}번`, tab='-1';
+        if(d){
+          const hidden = !atlasFilter.has(d.type) || (only && d.src!=='checked');
+          cls += ' on' + (d.src==='memory'?' memo':'') + (hidden?' dim':'');
+          style=`--c:${typeColor(d.type)}`;
+          inner = d.src==='memory' ? `<span>${T[d.type].glyph}</span>` : T[d.type].glyph;
+          label += `, ${T[d.type].name}, ${d.src==='checked'?'출처 확인':'확인 필요'}`;
+          tab='0';
+        } else label += ', 기록 없음';
+        if(isSel) cls+=' sel';
+        h+=`<td class="${i===0?'gs':''}"><button type="button" class="${cls}" style="${style}" tabindex="${tab}" aria-label="${esc(label)}" data-y="${y}" data-e="${e}" data-n="${no}">${inner}</button></td>`;
+      }));
+      h+='</tr>';
+    }
+    h+='</tbody>';
+  });
+  const omr=$('#omr'); omr.innerHTML=h;
+  omr.querySelectorAll('.cell').forEach(c=>{
+    c.addEventListener('click',()=>{ selected={year:+c.dataset.y, exam:c.dataset.e, no:+c.dataset.n}; renderOMR(); renderDetail(); });
+    c.addEventListener('mouseenter',ev=>{
+      const d=findEntry(+c.dataset.y,c.dataset.e,+c.dataset.n);
+      tip.show(`<b>${c.dataset.y}학년도 ${EXAM_LABEL[c.dataset.e]} ${c.dataset.n}번</b><br>${d?esc(T[d.type].name)+(d.src==='memory'?' (확인 필요)':''):'기록 없음'}`, ev);
+    });
+    c.addEventListener('mousemove',ev=>tip.move(ev));
+    c.addEventListener('mouseleave',()=>tip.hide());
+  });
+}
+
+function renderDetail(){
+  const box=$('#detail');
+  const notesHTML = `<div class="notes"><h3>시험 메모</h3><ul>${NOTES.map(n=>`<li><b>${n.year} ${EXAM_LABEL[n.exam]}</b> ${esc(n.text)}</li>`).join('')}</ul></div>`;
+  if(!selected){
+    box.innerHTML = `<h3>문항을 고르세요</h3><p class="muted" style="font-family:var(--sans);font-size:14px">칠해진 칸을 누르면 그 문항의 구조와 출처가 여기에 나옵니다.</p>${patternSummary()}${notesHTML}`;
+    return;
+  }
+  const {year,exam,no}=selected; const d=findEntry(year,exam,no);
+  if(!d){
+    box.innerHTML = `<h3>${year}학년도 ${EXAM_LABEL[exam]} ${no}번</h3><p class="muted" style="font-family:var(--sans);font-size:14px">이 자리에는 기록이 없습니다. 수열 문항이었다면 기록을 추가하세요.</p><button class="btn primary" id="addHere">이 자리에 기록 추가</button>${notesHTML}`;
+    $('#addHere').onclick=()=>{ showView('data'); fillForm({year,exam,no,pts:no>=16?(no>=20?4:3):(no>=9?4:3),type:'rec',src:'memory'}); };
+    return;
+  }
+  box.innerHTML = `
+    <h3>${year}학년도 ${EXAM_LABEL[exam]} ${no}번</h3>
+    <div class="badges">
+      <span class="badge"><span class="sw" style="background:${typeColor(d.type)}"></span>${esc(T[d.type].name)}</span>
+      <span class="badge">${d.pts}점</span>
+      <span class="badge">${no<=15?'객관식':'단답형'}</span>
+      <span class="badge ${d.src==='checked'?'ok':'memo'}">${d.src==='checked'?'출처 확인':'확인 필요'}</span>
+    </div>
+    <p>${esc(d.summary)||'<span class="muted">구조 요약이 비어 있습니다.</span>'}</p>
+    ${d.tags&&d.tags.length?`<div class="tags">${d.tags.map(t=>'#'+esc(t)).join('  ')}</div>`:''}
+    ${d.answer?`<div class="small" style="margin-bottom:8px">정답 ${esc(d.answer)}</div>`:''}
+    <div class="ref muted">${esc(d.refLabel||'')}${d.ref?`<br><a href="${esc(d.ref)}" target="_blank" rel="noopener">출처 열기</a>`:''}</div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="editHere">기록 고치기</button>
+      ${d.type==='rec'?'<button class="btn primary" id="toWork">제작실에서 만들어 보기</button>':''}
+    </div>
+    ${notesHTML}`;
+  $('#editHere').onclick=()=>{ showView('data'); fillForm(d); };
+  const tw=$('#toWork'); if(tw) tw.onclick=()=>{ showView('work'); };
+}
+function patternSummary(){
+  // where do recurrence items sit? a quick read for writers
+  const rec=DB.filter(d=>d.type==='rec');
+  if(!rec.length) return '';
+  const byNo={}; rec.forEach(d=>byNo[d.no]=(byNo[d.no]||0)+1);
+  const parts=Object.entries(byNo).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${n}번 ${c}회`);
+  const recent=[...rec].sort((a,b)=>b.year-a.year||EXAMS.indexOf(b.exam)-EXAMS.indexOf(a.exam)).slice(0,4).map(d=>`${d.year} ${EXAM_LABEL[d.exam]} ${d.no}번`);
+  return `<div class="notes"><h3>귀납적 정의는 어디에</h3><p style="font-size:14px;font-family:var(--sans);line-height:1.6;margin:0">기록된 ${rec.length}문항 중 ${parts.join(', ')}. 최근 기록은 ${recent.join(', ')}입니다.</p></div>`;
+}
+
+function stackedBars(el, cats, rows, catLabel){
+  // rows: [{cat, counts:{type:n}}]
+  const W=560,H=220,m={l:30,r:8,t:10,b:28};
+  const max=Math.max(1,...rows.map(r=>TYPES.reduce((s,t)=>s+(r.counts[t.id]||0),0)));
+  const ticks=niceTicks(0,max,4).filter(v=>Number.isInteger(v));
+  const top=Math.max(max,ticks[ticks.length-1]);
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, bw=Math.min(28, iw/cats.length*0.62);
+  const x=i=>m.l+iw*(i+0.5)/cats.length, y=v=>m.t+ih-(v/top)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(catLabel)}">`;
+  ticks.forEach(v=>{ s+=`<line class="axis" x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke-width="${v===0?1:.5}"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+  rows.forEach((r,i)=>{
+    let acc=0; const segs=TYPES.filter(t=>r.counts[t.id]);
+    segs.forEach((t,j)=>{
+      const v=r.counts[t.id]; const y0=y(acc), y1=y(acc+v); acc+=v;
+      const hgt=Math.max(0,y0-y1-(j<segs.length-1?2:0));
+      const isTop=j===segs.length-1;
+      const rx=isTop?Math.min(4,bw/2,hgt/2):0;
+      s+= isTop
+        ? `<path d="M${x(i)-bw/2},${y0} V${y1+rx} q0,-${rx} ${rx},-${rx} H${x(i)+bw/2-rx} q${rx},0 ${rx},${rx} V${y0} Z" fill="${typeColor(t.id)}"/>`
+        : `<rect x="${x(i)-bw/2}" y="${y0-hgt}" width="${bw}" height="${hgt}" fill="${typeColor(t.id)}"/>`;
+    });
+    const tot=TYPES.reduce((a,t)=>a+(r.counts[t.id]||0),0);
+    const detail=TYPES.filter(t=>r.counts[t.id]).map(t=>`${esc(t.name)} ${r.counts[t.id]}`).join('<br>');
+    s+=`<rect x="${x(i)-iw/cats.length/2}" y="${m.t}" width="${iw/cats.length}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${cats[i]}</b> 합계 ${tot}${detail?'<br>'+detail:''}`)}"/>`;
+    s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle">${cats[i]}</text>`;
+  });
+  s+='</svg>';
+  el.innerHTML=s;
+  el.querySelectorAll('[data-tip]').forEach(r=>{
+    r.addEventListener('mouseenter',ev=>tip.show(r.dataset.tip,ev));
+    r.addEventListener('mousemove',ev=>tip.move(ev));
+    r.addEventListener('mouseleave',()=>tip.hide());
+  });
+}
+function legendHTML(){ return TYPES.map(t=>`<span><span class="sw" style="background:${typeColor(t.id)}"></span>${esc(t.name)}</span>`).join(''); }
+function renderCharts(){
+  const only=$('#onlyChecked').checked;
+  const rows=DB.filter(d=>atlasFilter.has(d.type) && (!only||d.src==='checked'));
+  const ys=years();
+  stackedBars($('#ch1'), ys.map(String), ys.map(y=>{ const c={}; rows.filter(d=>d.year===y).forEach(d=>c[d.type]=(c[d.type]||0)+1); return {counts:c}; }), '학년도별 수열 문항 수');
+  const nos=[...Array(22)].map((_,i)=>i+1);
+  stackedBars($('#ch2'), nos.map(String), nos.map(n=>{ const c={}; rows.filter(d=>d.no===n).forEach(d=>c[d.type]=(c[d.type]||0)+1); return {counts:c}; }), '문항 번호별 출현');
+  $('#lg1').innerHTML=$('#lg2').innerHTML=legendHTML();
+}
+function renderAtlas(){ renderChips(); renderOMR(); renderDetail(); renderCharts(); }
+
+/* =========================================================
+   6. Recurrence engine
+   ========================================================= */
+const COND_KINDS = [
+  ['odd','a_n 홀수'],['even','a_n 짝수'],
+  ['ge','a_n ≥ k'],['gt','a_n > k'],['le','a_n ≤ k'],['lt','a_n < k'],
+  ['mod','a_n이 k의 배수'],['notmod','a_n이 k의 배수 아님'],
+  ['nodd','n 홀수'],['neven','n 짝수'],['custom','직접 입력']
+];
+const NEEDS_K = new Set(['ge','gt','le','lt','mod','notmod']);
+const ALLOWED = new Set(['a','n','abs','sqrt','floor','ceil','min','max','log','round','pow']);
+const ALLOWED_PRED = new Set([...ALLOWED,'S']);
+function compileExpr(src, vars=['a','n']){
+  const raw=String(src).replace(/\s+/g,'');
+  if(!raw) throw new Error('식이 비어 있습니다');
+  const ids=raw.match(/[A-Za-z_]+/g)||[];
+  for(const id of ids) if(!ALLOWED.has(id)) throw new Error(`쓸 수 없는 이름: ${id}`);
+  if(/[^0-9A-Za-z_+\-*/().,%<>=!&|?:^]/.test(raw)) throw new Error('쓸 수 없는 기호가 있습니다');
+  let s=raw.replace(/\^/g,'**')
+    .replace(/(\d)([A-Za-z(])/g,'$1*$2')
+    .replace(/\)([A-Za-z(\d])/g,')*$1')
+    .replace(/\b(abs|sqrt|floor|ceil|min|max|log|round|pow)\(/g,'Math.$1(');
+  s=s.replace(/(?<![A-Za-z.])([an])\(/g,'$1*(');
+  return new Function(...vars, `"use strict"; return (${s});`);
+}
+function constVal(k){ const f=compileExpr(String(k),[]); const v=f(); if(!isFinite(v)) throw new Error('k가 수가 아닙니다'); return v; }
+const mod = (a,k) => ((a%k)+k)%k;
+function compileCond(p){
+  const k = NEEDS_K.has(p.kind) ? constVal(p.k) : 0;
+  switch(p.kind){
+    case 'odd': return a=>isInt(a) && Math.round(mod(Math.round(a),2))===1;
+    case 'even': return a=>isInt(a) && mod(Math.round(a),2)===0;
+    case 'ge': return a=>a>=k-1e-12;
+    case 'gt': return a=>a>k+1e-12;
+    case 'le': return a=>a<=k+1e-12;
+    case 'lt': return a=>a<k-1e-12;
+    case 'mod': return a=>isInt(a) && isInt(k) && k!==0 && mod(Math.round(a),Math.round(k))===0;
+    case 'notmod': return a=>!(isInt(a) && isInt(k) && k!==0 && mod(Math.round(a),Math.round(k))===0);
+    case 'nodd': return (a,n)=>n%2===1;
+    case 'neven': return (a,n)=>n%2===0;
+    case 'custom': { const f=compileExpr(p.cexpr||'true'); return (a,n)=>!!f(a,n); }
+  }
+  return ()=>false;
+}
+function exprToTex(src){
+  let s=String(src).replace(/\s+/g,'').replace(/\*\*/g,'^');
+  s=s.replace(/(?<![A-Za-z])a(?![A-Za-z])/g,'§');
+  s=s.replace(/abs\(([^()]+)\)/g,'\\left|$1\\right|');
+  s=s.replace(/sqrt\(([^()]+)\)/g,'\\sqrt{$1}');
+  s=s.replace(/(\d+)\/(\d+)\*?§/g,'\\frac{$1}{$2}§');
+  s=s.replace(/§\/(\d+)/g,'\\frac{1}{$1}§');
+  s=s.replace(/\(([^()]+)\)\/(\d+)/g,'\\frac{$1}{$2}');
+  s=s.replace(/(\d+)\/(\d+)/g,'\\frac{$1}{$2}');
+  s=s.replace(/\^\(([^()]+)\)/g,'^{$1}');
+  s=s.replace(/\^([§n\d]+)/g,'^{$1}');
+  s=s.replace(/(\d)\*(?=[§n(\\])/g,'$1');
+  s=s.replace(/\*/g,'\\times ');
+  s=s.replace(/§/g,'a_n');
+  return s;
+}
+function condTex(p){
+  const k = p.k!==undefined && p.k!=='' ? exprToTex(p.k) : '';
+  switch(p.kind){
+    case 'odd': return 'a_n\\text{이 홀수인 경우}';
+    case 'even': return 'a_n\\text{이 짝수인 경우}';
+    case 'ge': return `a_n \\ge ${k}`;
+    case 'gt': return `a_n > ${k}`;
+    case 'le': return `a_n \\le ${k}`;
+    case 'lt': return `a_n < ${k}`;
+    case 'mod': return `a_n\\text{이 }${k}\\text{의 배수인 경우}`;
+    case 'notmod': return `a_n\\text{이 }${k}\\text{의 배수가 아닌 경우}`;
+    case 'nodd': return 'n\\text{이 홀수인 경우}';
+    case 'neven': return 'n\\text{이 짝수인 경우}';
+    case 'custom': return p.ctex || exprToTex(p.cexpr||'');
+  }
+  return '';
+}
+function recTex(st){
+  const rows = st.pieces.map(p=>`${p.tex||exprToTex(p.expr)} & (${condTex(p)})`);
+  if(rows.length===1) return `a_{n+1} = ${(st.pieces[0].tex||exprToTex(st.pieces[0].expr))}`;
+  return `a_{n+1} = \\begin{cases} ${rows.join(' \\\\ ')} \\end{cases}`;
+}
+function buildEngine(st){
+  const errs=[];
+  const fns=st.pieces.map((p,i)=>{
+    try{ return {cond:compileCond(p), val:compileExpr(p.expr)}; }
+    catch(e){ errs[i]=e.message; return null; }
+  });
+  if(errs.length) return {errs};
+  const step=(a,n)=>{ for(let i=0;i<fns.length;i++){ if(fns[i].cond(a,n)) return [fns[i].val(a,n), i]; } return [NaN,-1]; };
+  const domainOK = st.domain==='nat' ? (x=>isInt(x)&&x>0.5) : st.domain==='int' ? isInt : (x=>isFinite(x));
+  // terms[0]=a_1. br[i] = piece applied to a_{i+1}. valid = every computed term is in the domain.
+  function sim(a1, K, check=K){
+    const L=Math.max(K,check);
+    const terms=[a1], br=[]; let ok=domainOK(a1), overflow=false, nomatch=false;
+    let a=a1;
+    for(let n=1;n<L;n++){
+      const [v,i]=step(a,n); br.push(i);
+      if(i<0){ nomatch=true; ok=false; break; }
+      if(!isFinite(v) || Math.abs(v)>9e15){ overflow=true; if(n<K){ terms.push(v); } break; }
+      if(!domainOK(v)) ok=false;
+      a=v; if(n<K) terms.push(v);
+      if(!ok && n>=K) break;
+    }
+    if(terms.length===K && br.length<K){ const [,i]=isFinite(terms[K-1])?step(terms[K-1],K):[0,-1]; br[K-1]=i; }
+    return {terms, br, ok, overflow, nomatch};
+  }
+  return {step, sim, errs:null};
+}
+
+/* =========================================================
+   7. Workshop state
+   ========================================================= */
+const PRESETS = [
+  {name:'홀짝 분기: 거듭제곱과 반감', domain:'nat', pieces:[{kind:'odd',expr:'2^a'},{kind:'even',expr:'a/2'}], cond:{kind:'ak',k:7,c:'2'}, ask:'sum', lo:'1', hi:'2000', a1:'5'},
+  {name:'홀짝 분기: 더하기와 반감', domain:'nat', pieces:[{kind:'odd',expr:'a+5'},{kind:'even',expr:'a/2'}], cond:{kind:'ak',k:6,c:'4'}, ask:'sum', lo:'1', hi:'5000', a1:'7'},
+  {name:'배수 분기', domain:'nat', pieces:[{kind:'mod',k:'3',expr:'a/3'},{kind:'notmod',k:'3',expr:'a+2'}], cond:{kind:'ak',k:4,c:'4'}, ask:'sum', lo:'1', hi:'5000', a1:'10'},
+  {name:'크기 비교 분기', domain:'nat', pieces:[{kind:'gt',k:'7',expr:'a-7'},{kind:'le',k:'7',expr:'2a+1'}], cond:{kind:'ak',k:5,c:'5'}, ask:'sum', lo:'1', hi:'3000', a1:'20'},
+  {name:'부호 분기 (정수)', domain:'int', pieces:[{kind:'le',k:'0',expr:'a+5'},{kind:'gt',k:'0',expr:'a-3'}], cond:{kind:'Sk',k:4,c:'2'}, ask:'count', lo:'-60', hi:'60', a1:'4'},
+  {name:'n의 홀짝 분기 (주기와 합)', domain:'int', pieces:[{kind:'nodd',expr:'a+3'},{kind:'neven',expr:'-a'}], cond:{kind:'fixed',k:1,c:'2'}, ask:'Sm', m:30, lo:'1', hi:'10', a1:'2'},
+  {name:'텐트형 (실수, 구간별 일차식)', domain:'real', pieces:[{kind:'le',k:'1/2',expr:'2a'},{kind:'gt',k:'1/2',expr:'2-2a'}], cond:{kind:'ak',k:5,c:'1'}, ask:'count', lo:'0', hi:'1', step:'1/512', a1:'3/16', inText:true},
+];
+const ASKS = {
+  search:[['sum','모든 a₁의 값의 합'],['max','a₁의 최댓값'],['min','a₁의 최솟값'],['count','a₁의 개수']],
+  fixed:[['am','a_m의 값'],['Sm','Σ a_n (n=1..m)의 값']]
+};
+function fromPreset(p){
+  return { domain:p.domain, pieces:p.pieces.map(x=>({kind:x.kind,k:x.k??'',expr:x.expr,tex:'',cexpr:'',ctex:''})),
+    cond:{kind:p.cond.kind,k:p.cond.k,c:p.cond.c, cexpr:'', ctex:'', cK:8}, ask:p.ask, m:p.m||20,
+    lo:p.lo, hi:p.hi, step:p.step||'1/64', a1:p.a1, N:16, log:false, inText:!!p.inText,
+    qno:15, qpts:'4', qfmt:'mc', preset:p.name };
+}
+let W = store.get('seq.work.v1', null) || fromPreset(PRESETS[0]);
+const saveW = () => store.set('seq.work.v1', W);
+let pane='graph';
+
+function bindEditor(){
+  const ps=$('#preset');
+  ps.innerHTML = `<option value="">지금 점화식 유지</option>` + PRESETS.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+  ps.onchange=()=>{ if(ps.value==='') return; W=fromPreset(PRESETS[+ps.value]); ps.value=''; saveW(); renderWork(); };
+  $$('#domainSeg button').forEach(b=>b.onclick=()=>{ W.domain=b.dataset.d; if(W.domain==='real' && !W.step) W.step='1/64'; changed(true); });
+  $('#addPiece').onclick=()=>{ W.pieces.push({kind:'ge',k:'0',expr:'a',tex:'',cexpr:'',ctex:''}); changed(true); };
+  const bindVal=(sel,key,obj=()=>W,num=false,rebuild=false)=>{ const el=$(sel); el.addEventListener('input',()=>{ obj()[key]= num?+el.value:el.value; changed(rebuild); }); };
+  $('#condKind').addEventListener('change',e=>{ W.cond.kind=e.target.value; const g=W.cond.kind==='fixed'?'fixed':'search'; if(!ASKS[g].some(a=>a[0]===W.ask)) W.ask=ASKS[g][0][0]; changed(true); });
+  bindVal('#condK','k',()=>W.cond,true);
+  bindVal('#condC','c',()=>W.cond);
+  bindVal('#custExpr','cexpr',()=>W.cond);
+  bindVal('#custTex','ctex',()=>W.cond);
+  bindVal('#custK','cK',()=>W.cond,true);
+  $('#ask').addEventListener('change',e=>{ W.ask=e.target.value; changed(true); });
+  bindVal('#askM','m',()=>W,true);
+  bindVal('#lo','lo'); bindVal('#hi','hi'); bindVal('#step','step');
+  $('#rangeInText').addEventListener('change',e=>{ W.inText=e.target.checked; changed(); });
+  bindVal('#qno','qno',()=>W,true);
+  $('#qpts').addEventListener('change',e=>{ W.qpts=e.target.value; changed(); });
+  $('#qfmt').addEventListener('change',e=>{ W.qfmt=e.target.value; changed(); });
+  bindVal('#g_a1','a1'); bindVal('#g_N','N',()=>W,true);
+  $('#g_log').addEventListener('change',e=>{ W.log=e.target.checked; changed(); });
+  $('#g_over').addEventListener('change',()=>changed());
+  $$('.subtabs button').forEach(b=>b.onclick=()=>{ pane=b.dataset.pane; $$('.subtabs button').forEach(x=>x.setAttribute('aria-selected',x===b)); $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+pane)); renderPane(); });
+  $('#runSweep').onclick=runSweep;
+  $('#saveMine').onclick=saveProblem;
+  $('#copyTex').onclick=()=>copy(LAST.latex,'LaTeX를 복사했습니다');
+}
+let changeTimer=null;
+function changed(rebuildForm=false){
+  saveW();
+  if(rebuildForm) renderEditor();
+  else renderRecPrev();
+  clearTimeout(changeTimer); changeTimer=setTimeout(()=>{ computeAll(); renderPane(); }, 120);
+}
+function shapeSVG(i, size=14, color='currentColor'){
+  const c=size/2, r=size/2-2;
+  const shapes=[
+    `<circle cx="${c}" cy="${c}" r="${r}" fill="${color}"/>`,
+    `<circle cx="${c}" cy="${c}" r="${r-0.75}" fill="none" stroke="${color}" stroke-width="1.5"/>`,
+    `<rect x="${c-r+0.5}" y="${c-r+0.5}" width="${2*r-1}" height="${2*r-1}" fill="${color}"/>`,
+    `<rect x="${c-r+1}" y="${c-r+1}" width="${2*r-2}" height="${2*r-2}" fill="none" stroke="${color}" stroke-width="1.5"/>`,
+    `<path d="M${c} ${c-r} L${c+r} ${c} L${c} ${c+r} L${c-r} ${c} Z" fill="${color}"/>`,
+  ];
+  return `<svg class="mk" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${shapes[Math.min(i,4)]}</svg>`;
+}
+const DASH=['', '5 3', '1.5 3', '8 3 1.5 3', '3 2'];
+function renderEditor(){
+  $$('#domainSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d===W.domain));
+  const box=$('#pieces'); box.innerHTML='';
+  const eng=buildEngine(W);
+  W.pieces.forEach((p,i)=>{
+    const d=document.createElement('div'); d.className='piece';
+    d.innerHTML=`${shapeSVG(i,18)}
+      <select aria-label="${i+1}번째 조건">${COND_KINDS.map(([v,l])=>`<option value="${v}" ${v===p.kind?'selected':''}>${l}</option>`).join('')}</select>
+      <input type="text" aria-label="${i+1}번째 식" value="${esc(p.expr)}" placeholder="a_(n+1) 식">
+      <button type="button" class="xbtn" aria-label="${i+1}번째 조건 삭제" ${W.pieces.length<=1?'disabled':''}>×</button>
+      <div class="sub">
+        ${NEEDS_K.has(p.kind)?`<input type="text" data-k aria-label="k 값" value="${esc(p.k)}" placeholder="k">`:''}
+        ${p.kind==='custom'?`<input type="text" data-ce aria-label="조건식" value="${esc(p.cexpr)}" placeholder="조건식 예: a%4==1"><input type="text" data-ct aria-label="조건 표기" value="${esc(p.ctex)}" placeholder="표기(TeX)">`:''}
+        <input type="text" data-tx aria-label="식 표기" value="${esc(p.tex)}" placeholder="표기 자동: ${esc(exprToTex(p.expr))}">
+      </div>
+      ${eng.errs&&eng.errs[i]?`<div class="err">${esc(eng.errs[i])}</div>`:''}`;
+    const [sel,inp,x]=[d.querySelector('select'),d.querySelector('input'),d.querySelector('.xbtn')];
+    sel.onchange=()=>{ p.kind=sel.value; if(NEEDS_K.has(p.kind)&&p.k==='') p.k='0'; changed(true); };
+    inp.oninput=()=>{ p.expr=inp.value; changed(); refreshPieceErrors(); };
+    x.onclick=()=>{ W.pieces.splice(i,1); changed(true); };
+    const k=d.querySelector('[data-k]'); if(k) k.oninput=()=>{ p.k=k.value; changed(); refreshPieceErrors(); };
+    const ce=d.querySelector('[data-ce]'); if(ce) ce.oninput=()=>{ p.cexpr=ce.value; changed(); refreshPieceErrors(); };
+    const ct=d.querySelector('[data-ct]'); if(ct) ct.oninput=()=>{ p.ctex=ct.value; changed(); };
+    const tx=d.querySelector('[data-tx]'); tx.oninput=()=>{ p.tex=tx.value; changed(); };
+    box.appendChild(d);
+  });
+  $('#condKind').value=W.cond.kind;
+  $('#condK').value=W.cond.k; $('#condC').value=W.cond.c;
+  $('#custExpr').value=W.cond.cexpr||''; $('#custTex').value=W.cond.ctex||''; $('#custK').value=W.cond.cK||8;
+  const ck=W.cond.kind;
+  $('#customBox').style.display = ck==='custom'?'flex':'none';
+  $('#fk').style.display = (ck==='custom'||ck==='fixed')?'none':'flex';
+  $('#fc').firstChild.textContent = ck==='fixed'?'p':'c';
+  const g = ck==='fixed'?'fixed':'search';
+  $('#ask').innerHTML = ASKS[g].map(([v,l])=>`<option value="${v}" ${v===W.ask?'selected':''}>${l}</option>`).join('');
+  $('#fm').style.display = g==='fixed'?'flex':'none';
+  $('#askM').value=W.m;
+  $('#rangeBox').style.display = g==='fixed'?'none':'flex';
+  $('#fstep').style.display = W.domain==='real'?'flex':'none';
+  $('#lo').value=W.lo; $('#hi').value=W.hi; $('#step').value=W.step;
+  $('#rangeInText').checked=!!W.inText; $('#rangeInText').parentElement.style.display = g==='fixed'?'none':'block';
+  $('#qno').value=W.qno; $('#qpts').value=W.qpts; $('#qfmt').value=W.qfmt;
+  $('#g_a1').value=W.a1; $('#g_N').value=W.N; $('#g_log').checked=!!W.log;
+  renderRecPrev();
+  const keys=W.pieces.map((p,i)=>`<span>${shapeSVG(i,14)}${texHTML(condTex(p))}</span>`).join('');
+  $('#shapeKey').innerHTML=keys; $('#shapeKey2').innerHTML=W.pieces.map((p,i)=>`<span><svg width="30" height="10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="${DASH[Math.min(i,4)]}"/></svg>${texHTML(condTex(p))}</span>`).join('');
+}
+function refreshPieceErrors(){
+  const eng=buildEngine(W);
+  $$('#pieces .piece').forEach((d,i)=>{
+    let e=d.querySelector('.err');
+    const msg=eng.errs&&eng.errs[i];
+    if(msg){ if(!e){ e=document.createElement('div'); e.className='err'; d.appendChild(e);} e.textContent=msg; }
+    else if(e) e.remove();
+  });
+}
+function renderRecPrev(){ tex($('#recPrev'), recTex(W), true); }
+
+/* =========================================================
+   8. Solve: search a_1, build answers, distractors, metrics
+   ========================================================= */
+let LAST = {};
+function condK(){ const c=W.cond; return c.kind==='ak2'? c.k+1 : c.kind==='custom' ? (c.cK||8) : c.kind==='fixed' ? 1 : c.k; }
+function makePredicate(){
+  const c=W.cond, cv=parseNum(c.c), eq=(x,y)=>Math.abs(x-y)<1e-9*Math.max(1,Math.abs(y));
+  if(c.kind==='ak') return t=>eq(t[c.k-1],cv);
+  if(c.kind==='ak2') return t=>eq(t[c.k-1]+t[c.k],cv);
+  if(c.kind==='Sk') return t=>{ let s=0; for(let i=0;i<c.k;i++) s+=t[i]; return eq(s,cv); };
+  if(c.kind==='custom'){
+    const src=String(c.cexpr||'').replace(/\s+/g,'');
+    const ids=src.match(/[A-Za-z_]+/g)||[]; for(const id of ids) if(!ALLOWED_PRED.has(id)) throw new Error(`쓸 수 없는 이름: ${id}`);
+    const js=src.replace(/\^/g,'**').replace(/\b(abs|sqrt|floor|ceil|min|max|log|round|pow)\(/g,'Math.$1(');
+    const f=new Function('a','S',`"use strict"; return (${js});`);
+    return t=>{ const a=k=>t[k-1]; const S=k=>{let s=0;for(let i=0;i<k;i++) s+=t[i]; return s;}; try{ return !!f(a,S); }catch(e){ return false; } };
+  }
+  return ()=>false;
+}
+function a1Range(){
+  const lo=parseNum(W.lo), hi=parseNum(W.hi);
+  if(!isFinite(lo)||!isFinite(hi)||hi<lo) throw new Error('a₁ 탐색 범위를 확인하세요');
+  if(W.domain==='real'){
+    const st=parseNum(W.step); if(!(st>0)) throw new Error('간격은 양수여야 합니다');
+    const n=Math.floor((hi-lo)/st+1e-9)+1; if(n>400000) throw new Error('탐색 점이 40만 개를 넘습니다. 간격을 넓히세요');
+    return {n, at:i=>lo+i*st};
+  }
+  const L=Math.ceil(lo), H=Math.floor(hi), n=H-L+1;
+  if(n>1000000) throw new Error('탐색 범위가 100만 개를 넘습니다. 범위를 줄이세요');
+  return {n, at:i=>L+i};
+}
+function computeAll(){
+  const out={flags:[], cands:[], answer:null};
+  const eng=buildEngine(W); out.eng=eng;
+  if(eng.errs){ out.flags.push(['bad','점화식에 오류가 있어 계산하지 못했습니다.']); LAST=out; return; }
+  const c=W.cond;
+  try{
+    if(c.kind==='fixed'){
+      const p=parseNum(c.c), m=Math.max(1,W.m|0);
+      const s=eng.sim(p, m+1, m+1);
+      if(!s.ok) out.flags.push(['bad', s.nomatch?'어느 조건에도 맞지 않는 항이 나옵니다.':'항의 범위를 벗어나는 항이 나옵니다.']);
+      const t=s.terms; const S=k=>t.slice(0,k).reduce((x,y)=>x+y,0);
+      out.fixed={p,m,terms:t,br:s.br};
+      out.answer = W.ask==='am' ? t[m-1] : S(m);
+      out.alt = W.ask==='am'
+        ? [[t[m-2],'한 항 앞에서 멈춤'],[t[m],'한 항 더 감'],[t[m-1]+t[m-2],'두 항을 더함'],[ -t[m-1],'부호 실수']]
+        : [[S(m-1),'마지막 항 빠뜨림'],[S(m+1),'한 항 더 더함'],[S(m)-t[0],'첫째항 빠뜨림'],[S(m)+t[m-1],'마지막 항 두 번']];
+      // period
+      const per=findPeriod(eng,p);
+      out.period=per;
+      out.metrics={pattern: per?(per.pre?`${per.pre}개 항 뒤 주기 ${per.len}`:`처음부터 주기 ${per.len}`):'200항 안에 주기 없음'};
+    } else {
+      const K=condK(); if(!(K>=1&&K<=60)) throw new Error('k는 1–60 사이여야 합니다');
+      const pred=makePredicate(); const R=a1Range();
+      const check=Math.max(K, 30);
+      let overflow=0;
+      // off-by-one traps: a₁ that satisfy the condition one term early / late
+      const shiftable = c.kind==='ak'||c.kind==='ak2';
+      const cv=parseNum(c.c), eqv=(x,y)=>Math.abs(x-y)<1e-9*Math.max(1,Math.abs(y));
+      const off={lo:[],hi:[]};
+      const at=(t,j)=> c.kind==='ak' ? t[j-1] : t[j-1]+t[j];
+      for(let i=0;i<R.n;i++){
+        const a1=R.at(i); const s=eng.sim(a1,shiftable?K+1:K,check);
+        if(s.overflow && s.terms.length<K){ overflow++; continue; }
+        if(!s.ok || s.terms.length<K) continue;
+        const t=s.terms.slice(0,K);
+        if(pred(t)) out.cands.push({a1, terms:t, br:s.br});
+        else if(shiftable){
+          if(c.k>=2 && eqv(at(s.terms,c.k-1),cv)) off.lo.push(a1);
+          if(s.terms.length>K && eqv(at(s.terms,c.k+1),cv)) off.hi.push(a1);
+        }
+        if(out.cands.length>5000) break;
+      }
+      const v=out.cands.map(x=>x.a1);
+      const n=v.length;
+      if(!n){ out.flags.push(['bad','조건을 만족하는 a₁이 탐색 범위 안에 없습니다.']); }
+      else {
+        const sum=v.reduce((a,b)=>a+b,0);
+        out.answer = W.ask==='sum'?sum : W.ask==='max'?Math.max(...v) : W.ask==='min'?Math.min(...v) : n;
+        const sumOf=a=>a.reduce((x,y)=>x+y,0);
+        const sub = j => String(j).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+        const offTxt = j => c.kind==='ak' ? `a${sub(j)}` : `a${sub(j)}+a${sub(j+1)}`;
+        // a plausible "extra path": smallest a₁ that is off by one step, added to the true set
+        const extra = [...off.lo,...off.hi].sort((a,b)=>Math.abs(a)-Math.abs(b))[0];
+        if(W.ask==='sum'){
+          out.alt = [...v].sort((a,b)=>b-a).map(x=>[sum-x, `a₁=${fmt(x)} 경로를 빠뜨림`]);
+          if(extra!==undefined) out.alt.splice(1,0,[sum+extra, `a₁=${fmt(extra)}(한 칸 어긋난 경로)을 잘못 넣음`]);
+          if(off.lo.length && off.lo.length<=30) out.alt.splice(2,0,[sumOf(off.lo), `조건을 ${offTxt(c.k-1)}로 한 칸 덜 추적`]);
+          if(off.hi.length && off.hi.length<=30) out.alt.splice(3,0,[sumOf(off.hi), `조건을 ${offTxt(c.k+1)}로 한 칸 더 추적`]);
+          if(n>=2){ const s2=[...v].sort((a,b)=>a-b); out.alt.push([sum-s2[0]-s2[1], `가장 작은 두 후보를 빠뜨림`]); }
+        } else if(W.ask==='max'||W.ask==='min'){
+          const s2=[...new Set(v)].sort((a,b)=>W.ask==='max'?b-a:a-b);
+          out.alt = s2.slice(1).map((x,i)=>[x, `${i+2}번째로 ${W.ask==='max'?'큰':'작은'} 후보`]);
+          if(extra!==undefined) out.alt.splice(1,0,[extra, `한 칸 어긋난 경로의 a₁`]);
+        } else {
+          out.alt=[[n-1,'후보 하나 누락'],[n+1,'어긋난 경로 하나를 더함'],[n-2,'후보 둘 누락'],[n+2,'어긋난 경로 둘을 더함']];
+          if(off.lo.length) out.alt.splice(1,0,[off.lo.length, `조건을 ${offTxt(c.k-1)}로 한 칸 덜 추적`]);
+        }
+        // range-edge warning
+        const R2=a1Range(); const top=R2.at(R2.n-1), bot=R2.at(0);
+        if(W.domain!=='real'){
+          if(Math.max(...v) > bot+(top-bot)*0.5) out.flags.push(['warn',`가장 큰 후보(${fmt(Math.max(...v))})가 탐색 범위 위쪽 절반에 있습니다. 범위 밖에 후보가 더 있는지 끝 값을 늘려 확인하세요.`]);
+          if(W.domain==='int' && Math.min(...v) < bot+(top-bot)*0.5 && bot<0) out.flags.push(['warn',`가장 작은 후보(${fmt(Math.min(...v))})가 범위 아래쪽에 있습니다. 시작 값을 낮춰 확인하세요.`]);
+        } else out.flags.push(['warn','실수 범위는 격자 위의 점만 탐색합니다. 후보 목록은 탐색용이며, 정답은 손으로 확인하세요.']);
+        if(n>40) out.flags.push(['warn',`후보가 ${n}개로 많습니다. 조건이 느슨해 출제용으로는 다듬을 필요가 있습니다.`]);
+      }
+      if(overflow) out.flags.push(['info',`${overflow}개의 a₁은 항이 너무 커져(9×10¹⁵ 초과) 후보에서 뺐습니다. 큰 항이 다시 작아질 수 있는 점화식이라면 손으로 확인하세요.`]);
+      const pats=new Set(out.cands.map(x=>x.br.slice(0,K-1).join('')));
+      out.metrics={count:n, patterns:pats.size, depth:K};
+    }
+  }catch(e){ out.flags.push(['bad', e.message]); }
+  if(out.answer!=null && W.qfmt==='sa'){
+    const a=out.answer;
+    if(!(isInt(a)&&a>=1&&a<=999)) out.flags.push(['warn',`정답 ${fmt(a)}은(는) 단답형 답(1–999 자연수)이 될 수 없습니다.`]);
+  }
+  out.choices = buildChoices(out);
+  LAST=out;
+}
+function findPeriod(eng,p){
+  const s=eng.sim(p,200,200); const t=s.terms; const key=x=>fmt(x);
+  const seen=new Map();
+  // the step can depend on n parity; key on (value, n mod 2) when any piece uses n
+  const usesN = W.pieces.some(x=>x.kind==='nodd'||x.kind==='neven'||/(?<![A-Za-z])n(?![A-Za-z])/.test(x.expr)||/(?<![A-Za-z])n(?![A-Za-z])/.test(x.cexpr||''));
+  for(let i=0;i<t.length;i++){
+    const k=key(t[i])+(usesN?'|'+(i%2):'');
+    if(seen.has(k)) return {pre:seen.get(k), len:i-seen.get(k)};
+    seen.set(k,i);
+  }
+  return null;
+}
+function buildChoices(out){
+  if(out.answer==null || W.qfmt!=='mc') return null;
+  const ans=out.answer, pool=[], seenV=new Set([fmt(ans)]);
+  (out.alt||[]).forEach(([v,why])=>{ if(v==null||!isFinite(v)) return; const k=fmt(v); if(seenV.has(k)) return; if(isInt(ans)&&ans>0&&v<=0) return; seenV.add(k); pool.push({v,why}); });
+  const unit = isInt(ans) ? Math.max(1, Math.round(Math.abs(ans)/20)) : Math.abs(ans)/8||0.25;
+  for(let d=1; pool.length<4 && d<60; d++){ for(const s of [1,-1]){ const v=ans+s*d*unit; const k=fmt(v); if(!seenV.has(k) && !(ans>0&&v<=0) && pool.length<4){ seenV.add(k); pool.push({v,why:'근처 값 (채움)'});} } }
+  // place the answer at a slot that depends on the answer itself, so keys do not pile up on ⑤
+  const slot = Math.abs(Math.round(ans*7 + (isInt(ans)?0:3))) % 5;
+  const below=pool.filter(p=>p.v<ans), above=pool.filter(p=>p.v>ans);
+  let nb=Math.min(slot, below.length), na=Math.min(4-nb, above.length);
+  if(nb+na<4) nb=Math.min(4-na, below.length);
+  let pick=below.slice(0,nb).concat(above.slice(0,na));
+  // still short: pad with near values on the side we need
+  for(let d=1; pick.length<4 && d<200; d++){
+    const wantBelow = pick.filter(p=>p.v<ans).length < slot;
+    const v = ans + (wantBelow?-1:1)*d*unit; const k=fmt(v);
+    if(pick.some(p=>fmt(p.v)===k) || (isInt(ans)&&ans>0&&v<=0)) continue;
+    pick.push({v,why:'근처 값 (채움)'});
+  }
+  return pick.slice(0,4).concat([{v:ans,why:'정답',correct:true}]).sort((a,b)=>a.v-b.v);
+}
+
+/* =========================================================
+   9. Panes
+   ========================================================= */
+function renderFlags(){
+  const f=LAST.flags||[];
+  $('#flags').innerHTML=f.map(([k,m])=>`<div class="flag ${k}">${esc(m)}</div>`).join('');
+}
+function renderPane(){
+  renderFlags();
+  if(pane==='graph') renderGraph();
+  if(pane==='tree') renderTree();
+  if(pane==='paper') renderPaper();
+}
+
+function renderGraph(){
+  const eng=LAST.eng; const box=$('#plot');
+  if(!eng||eng.errs){ box.innerHTML=''; $('#terms').innerHTML=''; return; }
+  let a1=parseNum(W.a1); const N=Math.max(2,Math.min(80,W.N|0));
+  const main=eng.sim(a1,N,N);
+  const series=[];
+  if($('#g_over').checked && LAST.cands && LAST.cands.length){
+    LAST.cands.slice(0,60).forEach(c=>{ const s=eng.sim(c.a1,N,N); series.push({...s,faint:true,a1:c.a1}); });
+  }
+  series.push({...main,a1});
+  const W_=680,H_=320,m={l:56,r:16,t:16,b:34};
+  const all=series.flatMap(s=>s.terms).filter(isFinite);
+  if(!all.length){ box.innerHTML='<p class="muted">그릴 수 있는 항이 없습니다.</p>'; return; }
+  const useLog = W.log && all.every(v=>v>0);
+  const tf = v=>useLog?Math.log10(v):v;
+  let ymin=Math.min(...all.map(tf)), ymax=Math.max(...all.map(tf));
+  if(ymin===ymax){ ymin-=1; ymax+=1; }
+  const pad=(ymax-ymin)*0.06; ymin-=pad; ymax+=pad;
+  const iw=W_-m.l-m.r, ih=H_-m.t-m.b;
+  const x=n=>m.l+(N===1?iw/2:(n-1)/(N-1)*iw);
+  const y=v=>m.t+ih-(tf(v)-ymin)/(ymax-ymin)*ih;
+  let s=`<svg viewBox="0 0 ${W_} ${H_}" role="img" aria-label="수열의 항 그래프">`;
+  const ticks = useLog ? niceTicks(ymin,ymax,5).filter(Number.isInteger) : niceTicks(ymin,ymax,5);
+  ticks.forEach(t=>{ const yy=m.t+ih-(t-ymin)/(ymax-ymin)*ih; if(yy<m.t-1||yy>m.t+ih+1) return; s+=`<line x1="${m.l}" x2="${W_-m.r}" y1="${yy}" y2="${yy}" stroke="var(--rule-2)"/><text x="${m.l-8}" y="${yy+4}" text-anchor="end">${useLog?'10^'+t:fmt(t)}</text>`; });
+  const xt = N<=20 ? [...Array(N)].map((_,i)=>i+1) : niceTicks(1,N,8).filter(v=>v>=1&&Number.isInteger(v));
+  xt.forEach(n=>s+=`<text x="${x(n)}" y="${H_-12}" text-anchor="middle">${n}</text>`);
+  s+=`<line x1="${m.l}" x2="${W_-m.r}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="var(--rule)"/>`;
+  if(!useLog && ymin<0 && ymax>0) s+=`<line x1="${m.l}" x2="${W_-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink-3)" stroke-width=".75"/>`;
+  series.forEach(se=>{
+    const pts=se.terms.map((v,i)=>isFinite(v)?`${x(i+1)},${y(v)}`:null).filter(Boolean);
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${se.faint?'var(--t-rec)':'var(--ink)'}" stroke-opacity="${se.faint?.22:1}" stroke-width="${se.faint?1:1.5}"/>`;
+  });
+  const mainS=series[series.length-1];
+  mainS.terms.forEach((v,i)=>{
+    if(!isFinite(v)) return;
+    const b=mainS.br[i]; const cx=x(i+1), cy=y(v);
+    s+=`<g transform="translate(${cx-6},${cy-6})" style="color:var(--ink)">${shapeSVG(b<0?4:b,12).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
+    s+=`<rect x="${cx-10}" y="${cy-10}" width="20" height="20" fill="transparent" data-tip="${esc(`<b>a<sub>${i+1}</sub> = ${fmt(v)}</b><br>${b>=0?'다음 항은 '+(b+1)+'번째 조건으로':'맞는 조건 없음'}`)}"/>`;
+  });
+  s+='</svg>';
+  box.innerHTML=s;
+  box.querySelectorAll('[data-tip]').forEach(r=>{ r.addEventListener('mouseenter',ev=>tip.show(r.dataset.tip,ev)); r.addEventListener('mousemove',ev=>tip.move(ev)); r.addEventListener('mouseleave',()=>tip.hide()); });
+  const per=findPeriod(LAST.eng, a1);
+  $('#terms').innerHTML = mainS.terms.map((v,i)=>`<span>a<sub>${i+1}</sub> ${fmt(v)}</span>`).join('') +
+    (per?`<span style="border-color:var(--ink)">${per.pre?per.pre+'개 항 뒤 주기 '+per.len:'처음부터 주기 '+per.len}</span>`:'') +
+    (!mainS.ok?`<span style="border-color:var(--bad);color:var(--bad)">${mainS.nomatch?'맞는 조건이 없는 항':'항의 범위를 벗어남'}</span>`:'');
+}
+
+function renderTree(){
+  const box=$('#tree'), st=$('#treeStats');
+  let paths;
+  if(LAST.fixed){ paths=[{a1:LAST.fixed.p, terms:LAST.fixed.terms.slice(0,LAST.fixed.m), br:LAST.fixed.br}]; }
+  else paths=LAST.cands||[];
+  const met=LAST.metrics||{};
+  st.innerHTML = LAST.fixed ? `<span>a₁ = <b>${fmt(LAST.fixed.p)}</b></span><span>${esc(met.pattern||'')}</span>`
+    : `<span>후보 a₁ <b>${met.count??0}</b>개</span><span>경우 갈래 <b>${met.patterns??0}</b>가지</span><span>추적 깊이 <b>${met.depth??'–'}</b>항</span>`+(LAST.answer!=null?`<span>정답 <b>${fmt(LAST.answer)}</b></span>`:'');
+  if(!paths.length){ box.innerHTML='<p class="muted" style="padding:16px">그릴 경로가 없습니다. 조건이나 탐색 범위를 바꿔 보세요.</p>'; return; }
+  const cap=80; const P=paths.slice(0,cap);
+  const K=Math.max(...P.map(p=>p.terms.length));
+  const cols=[...Array(K)].map(()=>new Map());
+  P.forEach(p=>p.terms.forEach((v,i)=>{ const k=fmt(v); if(!cols[i].has(k)) cols[i].set(k,{v,br:p.br[i],cand:i===0}); }));
+  const maxRows=Math.max(...cols.map(c=>c.size));
+  const rowH=24, colW=Math.max(64, Math.min(110, 820/K)), m={l:20,r:40,t:34,b:16};
+  const H=Math.max(200, maxRows*rowH+m.t+m.b), Wd=m.l+m.r+(K-1)*colW+40;
+  const pos=cols.map((c,i)=>{ const arr=[...c.values()].sort((a,b)=>b.v-a.v); const map=new Map(); arr.forEach((o,j)=>map.set(fmt(o.v),{...o,x:m.l+20+i*colW,y:m.t+(H-m.t-m.b)*(j+0.5)/arr.length})); return map; });
+  let s=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="조건을 만족하는 경로">`;
+  for(let i=0;i<K;i++) s+=`<text x="${m.l+20+i*colW}" y="18" text-anchor="middle" style="font-weight:600;fill:var(--ink)">a<tspan baseline-shift="sub" font-size="9">${i+1}</tspan></text>`;
+  const edges=new Set();
+  P.forEach(p=>{ for(let i=0;i<p.terms.length-1;i++){ const a=pos[i].get(fmt(p.terms[i])), b=pos[i+1].get(fmt(p.terms[i+1])); const key=i+'|'+fmt(p.terms[i])+'|'+fmt(p.terms[i+1]); if(edges.has(key)) continue; edges.add(key); const br=p.br[i]; s+=`<path d="M${a.x},${a.y} C${(a.x+b.x)/2},${a.y} ${(a.x+b.x)/2},${b.y} ${b.x},${b.y}" fill="none" stroke="var(--ink-2)" stroke-width="1.2" stroke-dasharray="${DASH[Math.max(0,Math.min(br,4))]}"/>`; } });
+  pos.forEach((col,i)=>col.forEach(o=>{
+    const ring = i===0 && !LAST.fixed;
+    s+=`<circle cx="${o.x}" cy="${o.y}" r="${ring?5.5:3.5}" fill="var(--sheet)" stroke="${ring?'var(--omr)':'var(--ink)'}" stroke-width="${ring?2:1.2}"/>`;
+    s+=`<text x="${o.x+(ring?10:7)}" y="${o.y+4}" ${ring?'style="fill:var(--omr);font-weight:600"':''}>${esc(fmt(o.v))}</text>`;
+  }));
+  s+='</svg>';
+  box.innerHTML = s + (paths.length>cap?`<p class="small muted" style="padding:8px 12px">경로가 ${paths.length}개라 앞의 ${cap}개만 그렸습니다.</p>`:'');
+}
+
+/* ---- problem text ---- */
+function problemSegments(){
+  const segs=[]; const T_=t=>segs.push(['t',t]), M=t=>segs.push(['m',t]), D=t=>segs.push(['d',t]);
+  const c=W.cond, fixed=c.kind==='fixed';
+  if(!fixed && W.inText){ M(`${numTex(W.lo)} \\le a_1 \\le ${numTex(W.hi)}`); T_('인 '); }
+  if(W.domain==='nat') T_('모든 항이 자연수인 수열 ');
+  else if(W.domain==='int') T_('모든 항이 정수인 수열 ');
+  else T_('수열 ');
+  M('\\{a_n\\}');
+  const cTex=numTex(c.c);
+  if(fixed){
+    T_('은 '); M(`a_1 = ${cTex}`); T_('이고, 모든 자연수 '); M('n'); T_('에 대하여');
+    D(recTex(W));
+    T_('를 만족시킨다. ');
+    if(W.ask==='am'){ M(`a_{${W.m}}`); T_('의 값은?'); }
+    else { M(`\\sum_{n=1}^{${W.m}} a_n`); T_('의 값은?'); }
+  } else {
+    T_('이 모든 자연수 '); M('n'); T_('에 대하여');
+    D(recTex(W));
+    T_('를 만족시킬 때, ');
+    if(c.kind==='ak'){ M(`a_{${c.k}} = ${cTex}`); T_(josa(c.c,'이','가')+' 되도록 하는 '); }
+    else if(c.kind==='ak2'){ M(`a_{${c.k}} + a_{${c.k+1}} = ${cTex}`); T_(josa(c.c,'이','가')+' 되도록 하는 '); }
+    else if(c.kind==='Sk'){ M(`\\sum_{n=1}^{${c.k}} a_n = ${cTex}`); T_(josa(c.c,'이','가')+' 되도록 하는 '); }
+    else { M(c.ctex||c.cexpr||''); T_('을 만족시키는 '); }
+    if(W.ask==='sum'){ T_('모든 '); M('a_1'); T_('의 값의 합은?'); }
+    else if(W.ask==='max'){ M('a_1'); T_('의 최댓값은?'); }
+    else if(W.ask==='min'){ M('a_1'); T_('의 최솟값은?'); }
+    else { M('a_1'); T_('의 개수는?'); }
+  }
+  return segs;
+}
+const CIRC=['①','②','③','④','⑤'];
+function renderPaper(){
+  const segs=problemSegments();
+  let html='';
+  segs.forEach(([k,v])=>{ html += k==='t'?esc(v) : texHTML(v, k==='d'); });
+  html += ` <span class="pts">[${W.qpts}점]</span>`;
+  let ch='';
+  if(LAST.choices) ch=`<div class="choices">${LAST.choices.map((c,i)=>`<span>${CIRC[i]} ${texHTML(numTex(c.v))}</span>`).join('')}</div>`;
+  $('#paper').innerHTML=`<div class="q"><span class="qno">${W.qno}.</span><div class="qbody">${html}${ch}</div></div>`;
+  // answer key
+  const k=$('#answerKey');
+  if(LAST.answer==null){ k.innerHTML=''; }
+  else {
+    const corr = LAST.choices ? CIRC[LAST.choices.findIndex(c=>c.correct)]+' ' : '';
+    let rows='';
+    if(LAST.choices) rows=LAST.choices.map((c,i)=>`<tr><td>${CIRC[i]}</td><td class="num">${esc(fmt(c.v))}</td><td>${c.correct?'<b>정답</b>':esc(c.why)}</td></tr>`).join('');
+    const cl = LAST.cands&&LAST.cands.length ? `<p class="small" style="margin:8px 0 0">후보 a₁: ${LAST.cands.slice(0,40).map(c=>fmt(c.a1)).join(', ')}${LAST.cands.length>40?' …':''}</p>`:'';
+    const met=LAST.metrics||{};
+    const metLine = LAST.fixed ? esc(met.pattern||'') : `후보 ${met.count}개, 경우 갈래 ${met.patterns}가지`;
+    k.innerHTML=`<h3>정답과 오답 설계</h3><div class="stat-line"><span>정답 <b>${corr}${esc(fmt(LAST.answer))}</b></span><span>${metLine}</span></div>
+      ${rows?`<table><thead><tr><th>선지</th><th class="num">값</th><th>이 값이 나오는 실수</th></tr></thead><tbody>${rows}</tbody></table>`:''}${cl}`;
+  }
+  // exports
+  LAST.latex = toLatex(segs);
+  const maths=segs.filter(s=>s[0]!=='t');
+  $('#hwp').innerHTML = maths.map((s,i)=>{ const h=texToHwp(s[1]); return `<div class="copyrow"><span class="small muted">${s[0]==='d'?'가운데 수식':'본문 수식 '+(i+1)}</span><button class="btn ghost" data-copy="${esc(h)}">복사</button></div><div class="code">${esc(h)}</div>`; }).join('');
+  $$('#hwp [data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'수식을 복사했습니다'));
+}
+function toLatex(segs){
+  let s=`\\item `;
+  segs.forEach(([k,v])=>{ s += k==='t'? v : k==='m' ? `$${v}$` : `\n\\[ ${v} \\]\n`; });
+  s += ` [${W.qpts}점]`;
+  if(LAST.choices) s += `\n\n` + LAST.choices.map((c,i)=>`${CIRC[i]}~$${numTex(c.v)}$`).join(' \\qquad ');
+  return s;
+}
+function texToHwp(t){
+  let s=t;
+  s=s.replace(/\\begin\{cases\}/g,'cases{').replace(/\\end\{cases\}/g,'}').replace(/\\\\/g,' # ');
+  for(let i=0;i<6;i++) s=s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'{$1} over {$2}');
+  s=s.replace(/\\text\{([^{}]*)\}/g,'"$1"');
+  s=s.replace(/\\sum_\{([^{}]*)\}\^\{([^{}]*)\}/g,'sum _{$1} ^{$2}');
+  s=s.replace(/\\left\|/g,'LEFT | ').replace(/\\right\|/g,' RIGHT |');
+  s=s.replace(/\\le\b/g,'<=').replace(/\\ge\b/g,'>=').replace(/\\times/g,'times').replace(/\\sqrt\{([^{}]*)\}/g,'sqrt {$1}');
+  s=s.replace(/\\\{/g,'LEFT lbrace ').replace(/\\\}/g,' RIGHT rbrace');
+  s=s.replace(/_\{([^{}]*)\}/g,' _{$1}').replace(/\^\{([^{}]*)\}/g,' ^{$1}').replace(/_([A-Za-z0-9])/g,' _$1');
+  return s.replace(/\s+/g,' ').trim();
+}
+function copy(text,msg){ (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast(msg)).catch(()=>{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast(msg);}catch(e){ toast('복사하지 못했습니다'); } ta.remove(); }); }
+function saveProblem(){
+  if(LAST.answer==null){ toast('정답이 없는 문항은 저장하지 않습니다'); return; }
+  MINE.unshift({id:uid(), at:new Date().toISOString().slice(0,10), title:`${W.qno}번 ${W.preset||'사용자 점화식'}`, answer:fmt(LAST.answer), latex:LAST.latex, state:JSON.parse(JSON.stringify(W)), meta:LAST.metrics});
+  saveMine(); toast('내 문항에 저장했습니다');
+}
+
+/* ---- sweep ---- */
+function runSweep(){
+  const out=$('#sweepOut');
+  const eng=buildEngine(W); if(eng.errs){ out.innerHTML='<div class="flag bad">점화식 오류를 먼저 고치세요.</div>'; return; }
+  const kind=$('#sw_kind').value, k1=+$('#sw_k1').value, k2=+$('#sw_k2').value, c1=+$('#sw_c1').value, c2=+$('#sw_c2').value, n1=+$('#sw_n1').value, n2=+$('#sw_n2').value, sa=$('#sw_sa').checked;
+  if(!(k1>=1&&k2>=k1&&k2<=40&&c2>=c1)){ out.innerHTML='<div class="flag bad">k와 c의 범위를 확인하세요.</div>'; return; }
+  if((k2-k1+1)*(c2-c1+1)>4000){ out.innerHTML='<div class="flag bad">조합이 4000개를 넘습니다. 범위를 줄이세요.</div>'; return; }
+  let R; try{ R=a1Range(); }catch(e){ out.innerHTML=`<div class="flag bad">${esc(e.message)}</div>`; return; }
+  const K=kind==='ak2'?k2+1:k2;
+  const sims=[];
+  for(let i=0;i<R.n;i++){ const a1=R.at(i); const s=eng.sim(a1,K,Math.max(K,30)); if(s.ok && s.terms.length>=K) sims.push({a1,t:s.terms,br:s.br}); }
+  const rows=[];
+  for(let k=k1;k<=k2;k++){
+    const idx=new Map();
+    sims.forEach(s=>{ const v = kind==='ak'? s.t[k-1] : s.t[k-1]+s.t[k]; const key=fmt(v); if(!idx.has(key)) idx.set(key,[]); idx.get(key).push(s); });
+    for(let c=c1;c<=c2;c++){
+      const L=idx.get(fmt(c))||[]; const n=L.length;
+      if(n<n1||n>n2) continue;
+      const sum=L.reduce((a,s)=>a+s.a1,0);
+      if(sa && !(isInt(sum)&&sum>=1&&sum<=999)) continue;
+      const pats=new Set(L.map(s=>s.br.slice(0,(kind==='ak'?k:k+1)-1).join(''))).size;
+      rows.push({k,c,n,pats,sum,list:L.map(s=>s.a1)});
+    }
+  }
+  rows.sort((a,b)=>b.pats-a.pats || b.n-a.n);
+  if(!rows.length){ out.innerHTML='<div class="flag">조건에 맞는 조합이 없습니다. 후보 수 범위나 a₁ 탐색 범위를 넓혀 보세요.</div>'; return; }
+  out.innerHTML=`<p class="small muted">${rows.length}개 조합. 경우 갈래가 많은 순서입니다. 갈래가 많을수록 풀이에서 나눠 볼 경우가 많습니다.</p>
+  <div class="scroll"><table class="list"><thead><tr><th class="num">k</th><th class="num">c</th><th class="num">후보 수</th><th class="num">경우 갈래</th><th class="num">a₁ 합</th><th>후보 a₁</th></tr></thead><tbody>
+  ${rows.slice(0,300).map((r,i)=>`<tr class="click" tabindex="0" data-i="${i}"><td class="num">${r.k}</td><td class="num">${r.c}</td><td class="num">${r.n}</td><td class="num">${r.pats}</td><td class="num">${fmt(r.sum)}</td><td class="small">${r.list.map(fmt).join(', ')}</td></tr>`).join('')}
+  </tbody></table></div>`;
+  out.querySelectorAll('tr.click').forEach(tr=>{ const go=()=>{ const r=rows[+tr.dataset.i]; W.cond.kind=kind; W.cond.k=r.k; W.cond.c=String(r.c); W.ask='sum'; saveW(); renderEditor(); computeAll(); pane='paper'; $$('.subtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.pane==='paper')); $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-paper')); renderPane(); }; tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter') go(); }; });
+}
+
+let workBound=false;
+function renderWork(){
+  if(!workBound){ bindEditor(); workBound=true; }
+  renderEditor(); computeAll(); renderPane();
+}
+
+/* =========================================================
+   10. Data tab
+   ========================================================= */
+let editing=null;
+function renderData(){
+  const rows=[...DB].sort((a,b)=>b.year-a.year || EXAMS.indexOf(b.exam)-EXAMS.indexOf(a.exam) || a.no-b.no);
+  $('#dbTable').innerHTML=`<thead><tr><th>학년도</th><th>시험</th><th class="num">번호</th><th class="num">배점</th><th>유형</th><th>구조 요약</th><th>출처</th></tr></thead><tbody>
+    ${rows.map(d=>`<tr class="click" tabindex="0" data-id="${d.id}"><td>${d.year}</td><td>${EXAM_LABEL[d.exam]||esc(d.exam)}</td><td class="num">${d.no}</td><td class="num">${d.pts}</td><td><span class="sw" style="background:${typeColor(d.type)};margin-right:6px;vertical-align:-1px"></span>${esc(T[d.type]?.name||d.type)}</td><td class="small">${esc(d.summary)}</td><td class="small" style="color:${d.src==='checked'?'var(--ok)':'var(--warn)'}">${d.src==='checked'?'확인':'확인 필요'}</td></tr>`).join('')}</tbody>`;
+  $$('#dbTable tr.click').forEach(tr=>{ const go=()=>fillForm(DB.find(d=>d.id===tr.dataset.id)); tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter') go(); }; });
+  $('#mine').innerHTML = MINE.length ? `<table class="list"><thead><tr><th>저장일</th><th>문항</th><th class="num">정답</th><th></th></tr></thead><tbody>${MINE.map(p=>`<tr><td>${p.at}</td><td>${esc(p.title)}</td><td class="num">${esc(p.answer)}</td><td style="white-space:nowrap"><button class="btn ghost" data-load="${p.id}">제작실에서 열기</button> <button class="btn ghost" data-del="${p.id}" aria-label="삭제">삭제</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted small">제작실 문제지에서 “내 문항에 저장”을 누르면 여기에 쌓입니다.</p>';
+  $$('#mine [data-load]').forEach(b=>b.onclick=()=>{ const p=MINE.find(x=>x.id===b.dataset.load); W=JSON.parse(JSON.stringify(p.state)); saveW(); showView('work'); });
+  $$('#mine [data-del]').forEach(b=>b.onclick=()=>{ MINE=MINE.filter(x=>x.id!==b.dataset.del); saveMine(); renderData(); });
+}
+function fillForm(d){
+  const f=$('#entryForm');
+  editing = d && d.id ? d.id : null;
+  $('#formTitle').textContent = editing?'기록 고치기':'기록 추가';
+  $('#delEntry').hidden=!editing;
+  f.year.value=d?.year??''; f.exam.value=d?.exam??'수능'; f.no.value=d?.no??''; f.pts.value=d?.pts??4; f.type.value=d?.type??'rec';
+  f.tags.value=(d?.tags||[]).join(', '); f.summary.value=d?.summary??''; f.answer.value=d?.answer??''; f.src.value=d?.src??'memory'; f.refLabel.value=d?.refLabel??''; f.ref.value=d?.ref??'';
+  f.year.focus();
+}
+function bindData(){
+  $('#typeSel').innerHTML=TYPES.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  $('#saveEntry').onclick=()=>{
+    const f=$('#entryForm');
+    const e={year:+f.year.value, exam:f.exam.value, no:+f.no.value, pts:+f.pts.value, type:f.type.value, tags:f.tags.value.split(',').map(s=>s.trim()).filter(Boolean), summary:f.summary.value.trim(), answer:f.answer.value.trim(), src:f.src.value, refLabel:f.refLabel.value.trim(), ref:f.ref.value.trim()};
+    if(!e.year||!e.no){ toast('학년도와 번호를 채우세요'); return; }
+    const clash=DB.find(d=>d.year===e.year&&d.exam===e.exam&&d.no===e.no&&d.id!==editing);
+    if(clash){ toast(`${e.year} ${EXAM_LABEL[e.exam]} ${e.no}번 기록이 이미 있습니다`); fillForm(clash); return; }
+    if(editing){ Object.assign(DB.find(d=>d.id===editing), e); } else { DB.push({...e,id:uid()}); }
+    saveDB(); renderData(); renderAtlas(); toast('기록을 저장했습니다'); fillForm(null);
+  };
+  $('#clearForm').onclick=()=>fillForm(null);
+  $('#delEntry').onclick=()=>{ const d=DB.find(x=>x.id===editing); if(!d) return; if(!confirm(`${d.year}학년도 ${EXAM_LABEL[d.exam]} ${d.no}번 기록을 지울까요?`)) return; DB=DB.filter(x=>x.id!==editing); saveDB(); renderData(); renderAtlas(); fillForm(null); toast('기록을 지웠습니다'); };
+  $('#exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({version:1, records:DB, problems:MINE},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='수열-기출기록.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
+  $('#importFile').onchange=e=>{ const file=e.target.files[0]; if(!file) return; file.text().then(txt=>{ const j=JSON.parse(txt); const rec=Array.isArray(j)?j:j.records; if(!Array.isArray(rec)) throw new Error(); DB=rec.filter(r=>r&&r.year&&r.no&&T[r.type]).map(r=>({...r,id:r.id||uid()})); if(Array.isArray(j.problems)){ MINE=j.problems; saveMine(); } saveDB(); renderData(); renderAtlas(); toast(`기록 ${DB.length}개를 가져왔습니다`); }).catch(()=>toast('JSON 형식을 읽지 못했습니다')); e.target.value=''; };
+  $('#resetBtn').onclick=()=>{ if(!confirm('직접 고친 기록이 모두 사라지고 기본 기록으로 돌아갑니다. 계속할까요?')) return; DB=SEED.map(x=>({...x,id:uid()})); saveDB(); renderData(); renderAtlas(); toast('기본 기록으로 되돌렸습니다'); };
+  $('#bulkBtn').onclick=()=>{
+    const lines=$('#bulk').value.split('\n').map(s=>s.trim()).filter(Boolean); let ok=0; const bad=[];
+    lines.forEach((ln,i)=>{
+      const p=ln.split(',').map(s=>s.trim());
+      const [y,e,no,pts,ty,tags,...rest]=p;
+      const exam = e==='6'||e==='6월'?'6': e==='9'||e==='9월'?'9': e==='수능'?'수능':null;
+      const tid = TYPES.find(t=>t.id===ty||t.name===ty||t.alias.includes((ty||'').toLowerCase().replace(/\s/g,'')))?.id;
+      if(!(+y>1990)||!exam||!(+no>=1)||!tid){ bad.push(i+1); return; }
+      const rec={year:+y,exam,no:+no,pts:+pts||4,type:tid,tags:(tags||'').split('/').map(s=>s.trim()).filter(Boolean),summary:rest.join(', '),answer:'',src:'memory',refLabel:'한꺼번에 입력',ref:''};
+      const ex=DB.find(d=>d.year===rec.year&&d.exam===rec.exam&&d.no===rec.no);
+      if(ex) Object.assign(ex,rec); else DB.push({...rec,id:uid()});
+      ok++;
+    });
+    saveDB(); renderData(); renderAtlas();
+    $('#bulkMsg').textContent = `${ok}줄 추가` + (bad.length?`, 읽지 못한 줄: ${bad.join(', ')}`:'');
+  };
+}
+
+/* =========================================================
+   11. Boot
+   ========================================================= */
+function boot(){
+  renderMast(); bindData(); renderAtlas();
+}
+window.addEventListener('load', boot);
+</script>
+</body>
+</html>

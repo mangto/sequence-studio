@@ -1,0 +1,5 @@
+node_modules/
+dist/
+tools/kice-pipeline/kice/dl/
+tools/kice-pipeline/kice/dlm/
+tools/kice-pipeline/img/

@@ -1,0 +1,4060 @@
+[
+ {
+  "id": "2014-6-A-7",
+  "year": 2014,
+  "exam": "6",
+  "track": "A",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "대칭 곱"
+  ],
+  "summary": "등비수열에서 a_1a_9 값으로 a_2a_8+a_4a_6을 구함(같은 거리 항의 곱)",
+  "answer": "①",
+  "img": "items/2014-06-a-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-A-12",
+  "year": 2014,
+  "exam": "6",
+  "track": "A",
+  "no": 12,
+  "pts": 3,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "S_n과 a_n",
+   "부호"
+  ],
+  "summary": "S_n=n^2-10n에서 a_n을 구해 a_n<0인 n의 개수를 셈",
+  "answer": "①",
+  "img": "items/2014-06-a-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-A-19",
+  "year": 2014,
+  "exam": "6",
+  "track": "A",
+  "no": 19,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "빈칸 추론",
+   "치환",
+   "일반항"
+  ],
+  "summary": "n^2a_{n+1}=(n^2-1)a_n+n(n+1)2^n에서 b_n=(n-1)a_n/n으로 치환해 일반항을 구하는 빈칸 추론",
+  "answer": "⑤",
+  "img": "items/2014-06-a-19.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-A-22",
+  "year": 2014,
+  "exam": "6",
+  "track": "A",
+  "no": 22,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_3과 a_6-a_4 값으로 a_6을 구하는 단답형",
+  "answer": 26,
+  "img": "items/2014-06-a-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-A-28",
+  "year": 2014,
+  "exam": "6",
+  "track": "A",
+  "no": 28,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "주기",
+   "부분 등차",
+   "합 조건"
+  ],
+  "summary": "a_1=7, a_{n+2}=a_n-4(n=1..4), a_{n+6}=a_n에서 50항 합이 258이 되도록 a_2를 구함",
+  "answer": 11,
+  "img": "items/2014-06-a-28.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-B-4",
+  "year": 2014,
+  "exam": "6",
+  "track": "B",
+  "no": 4,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "비 조건"
+  ],
+  "summary": "공비가 양수인 등비수열에서 a_1+a_2와 (a_3+a_7)/(a_1+a_5)로 a_4를 구함",
+  "answer": "③",
+  "img": "items/2014-06-b-04.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-B-13",
+  "year": 2014,
+  "exam": "6",
+  "track": "B",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "빈칸 추론",
+   "치환",
+   "일반항"
+  ],
+  "summary": "n^2a_{n+1}=(n^2-1)a_n+n(n+1)2^n에서 b_n=(n-1)a_n/n으로 치환해 일반항을 구하는 빈칸 추론(A형 19번과 같은 문항)",
+  "answer": "⑤",
+  "img": "items/2014-06-b-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-6-B-22",
+  "year": 2014,
+  "exam": "6",
+  "track": "B",
+  "no": 22,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_3과 a_2+a_5 값으로 a_6을 구하는 단답형",
+  "answer": 22,
+  "img": "items/2014-06-b-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3018187&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-9-A-8",
+  "year": 2014,
+  "exam": "9",
+  "track": "A",
+  "no": 8,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "로그 점화",
+   "등비",
+   "곱"
+  ],
+  "summary": "log_2a_{n+1}=1+log_2a_n(공비 2인 등비)에서 처음 8개 항의 곱을 2^k로 나타냄",
+  "answer": "①",
+  "img": "items/2014-09-a-08.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3020143&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-9-A-12",
+  "year": 2014,
+  "exam": "9",
+  "track": "A",
+  "no": 12,
+  "pts": 3,
+  "format": "mc",
+  "type": "ind",
+  "tags": [
+   "수학적 귀납법",
+   "빈칸 추론"
+  ],
+  "summary": "na_{n+1}-2na_n+(n+2)/(n+1)=0의 일반항 a_n=2^n+1/n을 수학적 귀납법으로 증명하는 빈칸 추론",
+  "answer": "⑤",
+  "img": "items/2014-09-a-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3020143&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-9-B-16",
+  "year": 2014,
+  "exam": "9",
+  "track": "B",
+  "no": 16,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "빈칸 추론",
+   "계차수열"
+  ],
+  "summary": "같은 점화식에서 b_n=a_{n+1}-a_n으로 계차수열을 만들어 일반항을 구하는 빈칸 추론",
+  "answer": "①",
+  "img": "items/2014-09-b-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3020143&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-9-B-24",
+  "year": 2014,
+  "exam": "9",
+  "track": "B",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "짝수번째 항 합"
+  ],
+  "summary": "a_2, a_5로 공차를 정하고 Σa_{2k}(k=1..10)을 구하는 단답형",
+  "answer": 250,
+  "img": "items/2014-09-b-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3020143&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-수능-A-6",
+  "year": 2014,
+  "exam": "수능",
+  "track": "A",
+  "no": 6,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "S_n 차"
+  ],
+  "summary": "첫째항 6인 등차수열에서 (a_8-a_6)/(S_8-S_6)=2로 공차 d를 구함",
+  "answer": "①",
+  "img": "items/2014-sn-a-06.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3022255&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-수능-A-13",
+  "year": 2014,
+  "exam": "수능",
+  "track": "A",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "로그 수열의 합"
+  ],
+  "summary": "로그함수 f로 정의된 a_n=f(6^n)-f(3^n)의 15항 합을 구함",
+  "answer": "④",
+  "img": "items/2014-sn-a-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3022255&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-수능-A-16",
+  "year": 2014,
+  "exam": "수능",
+  "track": "A",
+  "no": 16,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "빈칸 추론",
+   "로그 치환"
+  ],
+  "summary": "(a_{n+1})^n=10(a_n)^{n+1}에 상용로그를 취하고 b_n=log a_n/n으로 치환해 일반항을 구하는 빈칸 추론",
+  "answer": "①",
+  "img": "items/2014-sn-a-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3022255&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-수능-A-24",
+  "year": 2014,
+  "exam": "수능",
+  "track": "A",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "첫째항 결정"
+  ],
+  "summary": "a_1=a_2+3과 a_{n+1}=-2a_n으로 첫째항을 정해 a_9를 구하는 단답형",
+  "answer": 256,
+  "img": "items/2014-sn-a-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3022255&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "-2a"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "am",
+   "m": 9
+  }
+ },
+ {
+  "id": "2014-수능-B-4",
+  "year": 2014,
+  "exam": "수능",
+  "track": "B",
+  "no": 4,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "첫째항 2, a_9=3a_3으로 공차를 정해 a_5를 구함",
+  "answer": "①",
+  "img": "items/2014-sn-b-04.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3022255&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2014-수능-B-11",
+  "year": 2014,
+  "exam": "수능",
+  "track": "B",
+  "no": 11,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "빈칸 추론",
+   "로그 치환"
+  ],
+  "summary": "(a_{n+1})^n=10(a_n)^{n+1}의 일반항을 상용로그 치환으로 구하는 빈칸 추론(A형 16번과 같은 문항)",
+  "answer": "①",
+  "img": "items/2014-sn-b-11.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3022255&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-6-A-6",
+  "year": 2015,
+  "exam": "6",
+  "track": "A",
+  "no": 6,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_1, a_3으로 공차를 정해 a_5를 구함",
+  "answer": "⑤",
+  "img": "items/2015-06-a-06.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3026345&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-6-A-17",
+  "year": 2015,
+  "exam": "6",
+  "track": "A",
+  "no": 17,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "빈칸 추론",
+   "치환",
+   "팩토리얼"
+  ],
+  "summary": "2a_{n+1}=3a_n-(6n+2)/(n+1)!에서 b_n=a_n-4/n!꼴로 치환해 등비수열로 만드는 빈칸 추론",
+  "answer": "④",
+  "img": "items/2015-06-a-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3026345&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-6-A-26",
+  "year": 2015,
+  "exam": "6",
+  "track": "A",
+  "no": 26,
+  "pts": 4,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "망원합"
+  ],
+  "summary": "Σ(a_{k+1}-a_k)=2n+1에서 a_{n+1}-a_1을 얻어 a_10을 구하는 단답형",
+  "answer": 34,
+  "img": "items/2015-06-a-26.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3026345&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-6-B-8",
+  "year": 2015,
+  "exam": "6",
+  "track": "B",
+  "no": 8,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "망원합"
+  ],
+  "summary": "Σ(a_{k+1}-a_k)=2n+1에서 a_10을 구함(A형 26번과 같은 구조)",
+  "answer": "④",
+  "img": "items/2015-06-b-08.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3026345&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-6-B-13",
+  "year": 2015,
+  "exam": "6",
+  "track": "B",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "S_n과 a_n",
+   "첨자 변형 합"
+  ],
+  "summary": "Σa_k=n^2-n에서 a_n=2n-2를 구해 Σka_{4k+1}을 계산",
+  "answer": "④",
+  "img": "items/2015-06-b-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3026345&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-9-A-5",
+  "year": 2015,
+  "exam": "9",
+  "track": "A",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "공비 2, a_3 값으로 a_5를 구함",
+  "answer": "③",
+  "img": "items/2015-09-a-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3027895&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-9-A-16",
+  "year": 2015,
+  "exam": "9",
+  "track": "A",
+  "no": 16,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "S_n 점화",
+   "곱"
+  ],
+  "summary": "S_{n+1}/(n+1)=ΣS_k에서 이웃한 식을 빼 S_{n+1}/S_n을 구하고 곱으로 S_n과 a_n을 구하는 빈칸 추론",
+  "answer": "②",
+  "img": "items/2015-09-a-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3027895&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-9-A-24",
+  "year": 2015,
+  "exam": "9",
+  "track": "A",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "대칭 합"
+  ],
+  "summary": "a_1+a_10 값으로 Σa_k(k=2..9)를 구하는 단답형",
+  "answer": 88,
+  "img": "items/2015-09-a-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3027895&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-9-B-12",
+  "year": 2015,
+  "exam": "9",
+  "track": "B",
+  "no": 12,
+  "pts": 3,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "S_n 점화",
+   "곱"
+  ],
+  "summary": "S_{n+1}/(n+1)=ΣS_k로 일반항을 구하는 빈칸 추론(A형 16번과 같은 문항)",
+  "answer": "②",
+  "img": "items/2015-09-b-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3027895&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-9-B-22",
+  "year": 2015,
+  "exam": "9",
+  "track": "B",
+  "no": 22,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "공비 2, a_1+a_2+a_4 값으로 a_3을 구하는 단답형",
+  "answer": 20,
+  "img": "items/2015-09-b-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3027895&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-수능-A-5",
+  "year": 2015,
+  "exam": "수능",
+  "track": "A",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "공비가 양수, a_1과 a_5로 a_3을 구함",
+  "answer": "④",
+  "img": "items/2015-sn-a-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3029608&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-수능-A-9",
+  "year": 2015,
+  "exam": "수능",
+  "track": "A",
+  "no": 9,
+  "pts": 3,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "S_n과 a_n"
+  ],
+  "summary": "S_n=n/(n+1)에서 a_4=S_4-S_3을 구함",
+  "answer": "②",
+  "img": "items/2015-sn-a-09.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3029608&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-수능-A-17",
+  "year": 2015,
+  "exam": "수능",
+  "track": "A",
+  "no": 17,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "홀수번째 항 합"
+  ],
+  "summary": "Σa_{2k-1}=3n^2+n에서 공차를 정해 a_8을 구함",
+  "answer": "④",
+  "img": "items/2015-sn-a-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3029608&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2015-수능-B-17",
+  "year": 2015,
+  "exam": "수능",
+  "track": "B",
+  "no": 17,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "S_n 점화",
+   "팩토리얼"
+  ],
+  "summary": "a_{n+1}=(n+1)S_n+n!을 S_{n+1}=(n+2)S_n+n!로 바꾸고 (n+2)!로 나눠 치환하는 빈칸 추론",
+  "answer": "③",
+  "img": "items/2015-sn-b-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=3029608&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-6-A-4",
+  "year": 2016,
+  "exam": "6",
+  "track": "A",
+  "no": 4,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "공차 7인 등차수열에서 a_13-a_11을 구함",
+  "answer": "③",
+  "img": "items/2016-06-a-04.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3033340&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-6-A-8",
+  "year": 2016,
+  "exam": "6",
+  "track": "A",
+  "no": 8,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "Σa_k, Σb_k 값으로 Σ(5a_k+b_k)를 구함",
+  "answer": "③",
+  "img": "items/2016-06-a-08.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3033340&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-6-A-16",
+  "year": 2016,
+  "exam": "6",
+  "track": "A",
+  "no": 16,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차와 등비의 결합"
+  ],
+  "summary": "공차 6인 등차수열에서 a_2,a_k,a_8이 등차, a_1,a_2,a_k가 등비가 되도록 k와 a_1을 구함",
+  "answer": "②",
+  "img": "items/2016-06-a-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3033340&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-6-A-19",
+  "year": 2016,
+  "exam": "6",
+  "track": "A",
+  "no": 19,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "로그 치환",
+   "S_n"
+  ],
+  "summary": "a_{n+1}=(2^n-1)(S_n+1)에서 S_{n+1}+1=2^n(S_n+1), b_n=log_2(S_n+1)로 치환하는 빈칸 추론",
+  "answer": "⑤",
+  "img": "items/2016-06-a-19.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3033340&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-6-B-17",
+  "year": 2016,
+  "exam": "6",
+  "track": "B",
+  "no": 17,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "로그 치환",
+   "S_n"
+  ],
+  "summary": "a_{n+1}=(2^n-1)(S_n+1)의 일반항을 구하는 빈칸 추론(A형 19번과 같은 문항)",
+  "answer": "⑤",
+  "img": "items/2016-06-b-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3033340&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-6-B-23",
+  "year": 2016,
+  "exam": "6",
+  "track": "B",
+  "no": 23,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "첫째항 2, a_7+a_11 값으로 a_10을 구하는 단답형",
+  "answer": 11,
+  "img": "items/2016-06-b-23.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=3033340&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-9-A-7",
+  "year": 2016,
+  "exam": "9",
+  "track": "A",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "계차수열",
+   "망원합"
+  ],
+  "summary": "a_n=n^2+2의 계차수열 b_n의 6항 합을 a_7-a_1로 구함",
+  "answer": "④",
+  "img": "items/2016-09-a-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5000510&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-9-A-17",
+  "year": 2016,
+  "exam": "9",
+  "track": "A",
+  "no": 17,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "거듭제곱 치환",
+   "곱"
+  ],
+  "summary": "(a_{n+1})^{n+1}=(a_1+…+(a_n)^n)/n에서 b_n=(a_n)^n, S_n=Σb_k로 바꿔 S_{n+1}/S_n을 구하는 빈칸 추론",
+  "answer": "①",
+  "img": "items/2016-09-a-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5000510&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-9-A-22",
+  "year": 2016,
+  "exam": "9",
+  "track": "A",
+  "no": 22,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "a_1=4, 3a_5=a_7에서 r^2을 구해 a_3을 계산하는 단답형",
+  "answer": 12,
+  "img": "items/2016-09-a-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5000510&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-9-B-3",
+  "year": 2016,
+  "exam": "9",
+  "track": "B",
+  "no": 3,
+  "pts": 2,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "a_1=4, 3a_5=a_7에서 a_3을 구함(A형 22번과 같은 조건)",
+  "answer": "③",
+  "img": "items/2016-09-b-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5000510&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-9-B-16",
+  "year": 2016,
+  "exam": "9",
+  "track": "B",
+  "no": 16,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "거듭제곱 치환",
+   "곱"
+  ],
+  "summary": "A형 17번과 같은 빈칸 추론",
+  "answer": "①",
+  "img": "items/2016-09-b-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5000510&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-수능-A-7",
+  "year": 2016,
+  "exam": "수능",
+  "track": "A",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "항 사이 관계"
+  ],
+  "summary": "a_3=4a_1, a_7=(a_6)^2로 공비와 첫째항을 구함",
+  "answer": "①",
+  "img": "items/2016-sn-a-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5001715&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-수능-A-19",
+  "year": 2016,
+  "exam": "수능",
+  "track": "A",
+  "no": 19,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "S_n 비 치환",
+   "팩토리얼"
+  ],
+  "summary": "a_{n+1}=S_n^2/S_{n-1}+(2n-1)S_n에서 b_n=S_{n+1}/S_n으로 치환하는 빈칸 추론",
+  "answer": "④",
+  "img": "items/2016-sn-a-19.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5001715&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-수능-A-22",
+  "year": 2016,
+  "exam": "수능",
+  "track": "A",
+  "no": 22,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_8-a_4 값으로 공차를 구하는 단답형",
+  "answer": 7,
+  "img": "items/2016-sn-a-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5001715&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-수능-B-17",
+  "year": 2016,
+  "exam": "수능",
+  "track": "B",
+  "no": 17,
+  "pts": 4,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "빈칸 추론",
+   "S_n 비 치환",
+   "팩토리얼"
+  ],
+  "summary": "A형 19번과 같은 빈칸 추론",
+  "answer": "④",
+  "img": "items/2016-sn-b-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5001715&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2016-수능-B-22",
+  "year": 2016,
+  "exam": "수능",
+  "track": "B",
+  "no": 22,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "첫째항 2, 2(a_2+a_3)=a_9로 공차를 구하는 단답형",
+  "answer": 3,
+  "img": "items/2016-sn-b-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5001715&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-6-나-12",
+  "year": 2017,
+  "exam": "6",
+  "track": "나",
+  "no": 12,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_8=a_2+12와 a_1+a_2+a_3 값으로 a_10을 구함",
+  "answer": "③",
+  "img": "items/2017-06-na-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5005810&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-6-나-20",
+  "year": 2017,
+  "exam": "6",
+  "track": "나",
+  "no": 20,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "n의 3의 배수 분기",
+   "(-1)^n",
+   "첫째항 역산"
+  ],
+  "summary": "첫째항 a, n이 3의 배수가 아니면 (-1)^n×2를 더하고 3의 배수면 1을 더함. a_15=43이 되는 a",
+  "answer": "⑤",
+  "img": "items/2017-06-na-20.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5005810&lev=0&m=0403&s=suneung",
+  "choices": [
+   "35",
+   "36",
+   "37",
+   "38",
+   "39"
+  ],
+  "rec": {
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "n%3!=0",
+     "ctex": "n\\text{이 3의 배수가 아닌 경우}",
+     "expr": "a+(-1)^n*2"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%3==0",
+     "ctex": "n\\text{이 3의 배수인 경우}",
+     "expr": "a+1"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 15,
+    "c": "43"
+   },
+   "ask": "sum",
+   "lo": "-100",
+   "hi": "100"
+  }
+ },
+ {
+  "id": "2017-6-나-25",
+  "year": 2017,
+  "exam": "6",
+  "track": "나",
+  "no": 25,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "양수 조건"
+  ],
+  "summary": "a_1=3, a_4a_5/(a_2a_3)=16으로 공비를 정해 a_6을 구하는 단답형",
+  "answer": 96,
+  "img": "items/2017-06-na-25.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5005810&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-9-나-6",
+  "year": 2017,
+  "exam": "9",
+  "track": "나",
+  "no": 6,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "첫째항 1, a_7/a_5=4로 공비를 구해 a_4를 계산",
+  "answer": "②",
+  "img": "items/2017-09-na-06.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5007014&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-9-나-9",
+  "year": 2017,
+  "exam": "9",
+  "track": "나",
+  "no": 9,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 범위 차이"
+  ],
+  "summary": "Σa_k(7항)=Σ(a_k+1)(6항)에서 a_7을 구함",
+  "answer": "①",
+  "img": "items/2017-09-na-09.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5007014&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-9-나-14",
+  "year": 2017,
+  "exam": "9",
+  "track": "나",
+  "no": 14,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "유리화 망원합"
+  ],
+  "summary": "첫째항 4, 공차 1인 등차수열에서 1/(√a_{k+1}+√a_k)의 12항 합을 구함",
+  "answer": "②",
+  "img": "items/2017-09-na-14.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5007014&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-수능-나-5",
+  "year": 2017,
+  "exam": "수능",
+  "track": "나",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비중항"
+  ],
+  "summary": "세 수가 등비수열을 이룰 때 등비중항으로 양수 a를 구함",
+  "answer": "②",
+  "img": "items/2017-sn-na-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5008711&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2017-수능-나-15",
+  "year": 2017,
+  "exam": "수능",
+  "track": "나",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "절댓값",
+   "부호"
+  ],
+  "summary": "공차가 양수인 등차수열에서 a_6+a_8=0, |a_6|=|a_7|+3으로 a_2를 구함",
+  "answer": "①",
+  "img": "items/2017-sn-na-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5008711&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-6-나-15",
+  "year": 2018,
+  "exam": "6",
+  "track": "나",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "근과 계수",
+   "대칭 합"
+  ],
+  "summary": "이차방정식의 두 근이 a_3, a_8인 등차수열에서 Σa_n(n=3..8)을 대칭 합으로 구함",
+  "answer": "②",
+  "img": "items/2018-06-na-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5013301&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-6-나-26",
+  "year": 2018,
+  "exam": "6",
+  "track": "나",
+  "no": 26,
+  "pts": 4,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "분수 조건"
+  ],
+  "summary": "첫째항 3, a_3/a_2-a_6/a_4=1/4로 공비를 정해 a_5=q/p의 p+q를 구함",
+  "answer": 19,
+  "img": "items/2018-06-na-26.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5013301&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-6-나-29",
+  "year": 2018,
+  "exam": "6",
+  "track": "나",
+  "no": 29,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "등차와 n 배수 분기 결합",
+   "비"
+  ],
+  "summary": "등차수열 a_n과 b_n=b_{n-1}±a_n(n이 3의 배수면 빼기)에서 b_10=a_10일 때 b_8/b_10을 구함",
+  "answer": 13,
+  "img": "items/2018-06-na-29.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5013301&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-9-나-11",
+  "year": 2018,
+  "exam": "9",
+  "track": "나",
+  "no": 11,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "a_n+b_n=10과 Σ(a_k+2b_k) 값으로 Σb_k를 구함",
+  "answer": "①",
+  "img": "items/2018-09-na-11.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5014607&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-9-나-19",
+  "year": 2018,
+  "exam": "9",
+  "track": "나",
+  "no": 19,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "이계 점화식",
+   "두 수열",
+   "역산"
+  ],
+  "summary": "a_{n+2}=(a_{n+1})^2-(a_n)^2(주기적 값)과 b_{n+1}=a_n-b_n+n을 이용해 b_20=14가 되는 b_1=k를 구함",
+  "answer": "①",
+  "img": "items/2018-09-na-19.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5014607&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-9-나-25",
+  "year": 2018,
+  "exam": "9",
+  "track": "나",
+  "no": 25,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "첫째항=공차"
+  ],
+  "summary": "첫째항과 공차가 같은 등차수열에서 a_2+a_4로 a_5를 구하는 단답형",
+  "answer": 20,
+  "img": "items/2018-09-na-25.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5014607&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-수능-나-13",
+  "year": 2018,
+  "exam": "수능",
+  "track": "나",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "홀짝 분기",
+   "n 포함",
+   "첫째항 고정"
+  ],
+  "summary": "a_1=2, 짝수면 1을 빼고 홀수면 n을 더함. a_7을 구함",
+  "answer": "②",
+  "img": "items/2018-sn-na-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5019794&lev=0&m=0403&s=suneung",
+  "choices": [
+   "7",
+   "9",
+   "11",
+   "13",
+   "15"
+  ],
+  "rec": {
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "even",
+     "expr": "a-1"
+    },
+    {
+     "kind": "odd",
+     "expr": "a+n"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "2"
+   },
+   "ask": "am",
+   "m": 7
+  }
+ },
+ {
+  "id": "2018-수능-나-14",
+  "year": 2018,
+  "exam": "수능",
+  "track": "나",
+  "no": 14,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "중항",
+   "합"
+  ],
+  "summary": "a_5+a_13=3a_9(→a_9=0)와 18항 합으로 a_13을 구함",
+  "answer": "①",
+  "img": "items/2018-sn-na-14.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5019794&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2018-수능-나-27",
+  "year": 2018,
+  "exam": "수능",
+  "track": "나",
+  "no": 27,
+  "pts": 4,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 전개",
+   "제곱"
+  ],
+  "summary": "Σ(a_k+1)^2, Σa_k(a_k+1) 값을 전개해 Σa_k^2을 구하는 단답형",
+  "answer": 14,
+  "img": "items/2018-sn-na-27.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5019794&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-6-나-7",
+  "year": 2019,
+  "exam": "6",
+  "track": "나",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성",
+   "제곱"
+  ],
+  "summary": "Σa_k, Σa_k^2 값으로 Σ(2a_k^2-a_k)를 구함",
+  "answer": "④",
+  "img": "items/2019-06-na-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5023284&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-6-나-15",
+  "year": 2019,
+  "exam": "6",
+  "track": "나",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "홀수번째 항 합"
+  ],
+  "summary": "a_3=4(a_2-a_1)로 공비를 정하고 6항 합으로 a_1+a_3+a_5를 구함",
+  "answer": "③",
+  "img": "items/2019-06-na-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5023284&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-6-나-24",
+  "year": 2019,
+  "exam": "6",
+  "track": "나",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_5, a_15로 a_20을 구하는 단답형",
+  "answer": 35,
+  "img": "items/2019-06-na-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5023284&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-9-나-11",
+  "year": 2019,
+  "exam": "9",
+  "track": "나",
+  "no": 11,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "곱 점화식",
+   "역산"
+  ],
+  "summary": "a_na_{n+1}=2n이고 a_3=1일 때 a_2+a_5를 구함",
+  "answer": "②",
+  "img": "items/2019-09-na-11.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5024245&lev=0&m=0403&s=suneung",
+  "choices": [
+   "13/3",
+   "16/3",
+   "19/3",
+   "22/3",
+   "25/3"
+  ],
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "2n/a"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 3,
+    "c": "1"
+   },
+   "ask": "sum",
+   "target": "a(2)+a(5)",
+   "lo": "1/64",
+   "hi": "8",
+   "step": "1/64"
+  }
+ },
+ {
+  "id": "2019-9-나-13",
+  "year": 2019,
+  "exam": "9",
+  "track": "나",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "절댓값",
+   "부호"
+  ],
+  "summary": "a_1=-15, |a_3|-a_4=0으로 공차를 정해 a_7을 구함",
+  "answer": "①",
+  "img": "items/2019-09-na-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5024245&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-9-나-26",
+  "year": 2019,
+  "exam": "9",
+  "track": "나",
+  "no": 26,
+  "pts": 4,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n 차"
+  ],
+  "summary": "양수 등비수열에서 S_4-S_3=a_4, S_6-S_5=a_6로 공비를 구해 a_5를 계산하는 단답형",
+  "answer": 10,
+  "img": "items/2019-09-na-26.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5024245&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-수능-나-5",
+  "year": 2019,
+  "exam": "수능",
+  "track": "나",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "첫째항 4, a_10-a_7=6으로 a_4를 구함",
+  "answer": "①",
+  "img": "items/2019-sn-na-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5031123&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-수능-나-13",
+  "year": 2019,
+  "exam": "수능",
+  "track": "나",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "n 홀짝 분기",
+   "분수식",
+   "주기",
+   "합"
+  ],
+  "summary": "a_1=2, n이 홀수면 a_n/(2-3a_n), 짝수면 1+a_n. 주기를 찾아 40항 합을 구함",
+  "answer": "①",
+  "img": "items/2019-sn-na-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5031123&lev=0&m=0403&s=suneung",
+  "choices": [
+   "30",
+   "35",
+   "40",
+   "45",
+   "50"
+  ],
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "nodd",
+     "expr": "a/(2-3a)"
+    },
+    {
+     "kind": "neven",
+     "expr": "1+a"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "2"
+   },
+   "ask": "Sm",
+   "m": 40
+  }
+ },
+ {
+  "id": "2019-수능-나-24",
+  "year": 2019,
+  "exam": "수능",
+  "track": "나",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n 차 비"
+  ],
+  "summary": "첫째항 7, (S_9-S_5)/(S_6-S_2)=3(=r^3)으로 a_7을 구하는 단답형",
+  "answer": 63,
+  "img": "items/2019-sn-na-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5031123&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2019-수능-나-29",
+  "year": 2019,
+  "exam": "수능",
+  "track": "나",
+  "no": 29,
+  "pts": 4,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차와 등비 결합",
+   "절댓값 합",
+   "정수 조건"
+  ],
+  "summary": "공차가 음의 정수인 등차수열과 공비가 음의 정수인 등비수열의 합·절댓값 합 조건 세 개로 a_7+b_7을 구함",
+  "answer": 117,
+  "img": "items/2019-sn-na-29.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5031123&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2020-6-나-9",
+  "year": 2020,
+  "exam": "6",
+  "track": "나",
+  "no": 9,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "(-1)^n 계수",
+   "첫째항 고정"
+  ],
+  "summary": "a_1=1, a_{n+1}+(-1)^n a_n=2^n에서 a_5를 구함",
+  "answer": "④",
+  "img": "items/2020-06-na-09.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5037374&lev=0&m=0403&s=suneung",
+  "choices": [
+   "1",
+   "3",
+   "5",
+   "7",
+   "9"
+  ],
+  "rec": {
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "2^n-(-1)^n*a"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "am",
+   "m": 5
+  }
+ },
+ {
+  "id": "2020-6-나-13",
+  "year": 2020,
+  "exam": "6",
+  "track": "나",
+  "no": 13,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차중항",
+   "이차방정식"
+  ],
+  "summary": "1, α, β가 등차수열을 이루도록 이차방정식의 n을 구함",
+  "answer": "③",
+  "img": "items/2020-06-na-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5037374&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2020-6-나-24",
+  "year": 2020,
+  "exam": "6",
+  "track": "나",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "합"
+  ],
+  "summary": "a_1=2, a_5/a_3=9로 공비를 구해 4항 합을 계산하는 단답형",
+  "answer": 80,
+  "img": "items/2020-06-na-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5037374&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2020-6-나-28",
+  "year": 2020,
+  "exam": "6",
+  "track": "나",
+  "no": 28,
+  "pts": 4,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "부등식 조건",
+   "항 수 결정"
+  ],
+  "summary": "첫째항 2, 정수 공비, 4<a_2+a_3≤12와 m항 합 122로 공비와 m을 정해 a_m을 구함",
+  "answer": 162,
+  "img": "items/2020-06-na-28.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5037374&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2020-9-나-7",
+  "year": 2020,
+  "exam": "9",
+  "track": "나",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "부호 바뀌는 항"
+  ],
+  "summary": "a_1=a_3+8, 2a_4-3a_6=3으로 일반항을 정해 a_k<0인 최소 k를 구함",
+  "answer": "②",
+  "img": "items/2020-09-na-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5038443&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2020-9-나-24",
+  "year": 2020,
+  "exam": "9",
+  "track": "나",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "이웃 항 합 점화식",
+   "역산"
+  ],
+  "summary": "a_{n+1}+a_n=3n-1이고 a_3=4일 때 a_1+a_5를 구하는 단답형",
+  "answer": 8,
+  "img": "items/2020-09-na-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5038443&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "3n-1-a"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 3,
+    "c": "4"
+   },
+   "ask": "sum",
+   "target": "a(1)+a(5)",
+   "lo": "-50",
+   "hi": "50",
+   "step": "1/2"
+  }
+ },
+ {
+  "id": "2020-수능-나-15",
+  "year": 2020,
+  "exam": "수능",
+  "track": "나",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "S_n의 합",
+   "최대"
+  ],
+  "summary": "첫째항 50, 공차 -4인 등차수열에서 ΣS_k(k=m..m+4)가 최대가 되는 m을 구함",
+  "answer": "④",
+  "img": "items/2020-sn-na-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5045860&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2020-수능-나-21",
+  "year": 2020,
+  "exam": "수능",
+  "track": "나",
+  "no": 21,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "첨자 규칙(2n, 2n+1)",
+   "합"
+  ],
+  "summary": "a_{2n}=a_n-1, a_{2n+1}=2a_n+1이고 a_20=1일 때 처음 63개 항의 합",
+  "answer": "④",
+  "img": "items/2020-sn-na-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5045860&lev=0&m=0403&s=suneung",
+  "choices": [
+   "704",
+   "712",
+   "720",
+   "728",
+   "736"
+  ],
+  "rec": {
+   "mode": "index",
+   "domain": "real",
+   "param": "p",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "n==1",
+     "ctex": "n=1",
+     "expr": "p"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==0",
+     "ctex": "a_{2m}=a_m-1",
+     "expr": "t(n/2)-1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==1",
+     "ctex": "a_{2m+1}=2a_m+1",
+     "expr": "2*t((n-1)/2)+1"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 20,
+    "c": "1"
+   },
+   "ask": "sum",
+   "target": "S(63)",
+   "lo": "-20",
+   "hi": "20",
+   "step": "1/4"
+  }
+ },
+ {
+  "id": "2020-수능-나-23",
+  "year": 2020,
+  "exam": "수능",
+  "track": "나",
+  "no": 23,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "비의 합"
+  ],
+  "summary": "양수 등비수열에서 a_16/a_14+a_8/a_7=12로 공비를 구해 a_3/a_1+a_6/a_3을 계산하는 단답형",
+  "answer": 36,
+  "img": "items/2020-sn-na-23.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5045860&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-가-3",
+  "year": 2021,
+  "exam": "6",
+  "track": "가",
+  "no": 3,
+  "pts": 2,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "첫째항 1, a_3=a_2+6으로 공비를 구해 a_4를 계산",
+  "answer": "④",
+  "img": "items/2021-06-ga-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-가-15",
+  "year": 2021,
+  "exam": "6",
+  "track": "가",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "ind",
+  "tags": [
+   "수학적 귀납법",
+   "빈칸 추론",
+   "합 공식"
+  ],
+  "summary": "지수 꼴 일반항의 합 공식을 수학적 귀납법으로 증명하는 빈칸 추론",
+  "answer": "④",
+  "img": "items/2021-06-ga-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-가-21",
+  "year": 2021,
+  "exam": "6",
+  "track": "가",
+  "no": 21,
+  "pts": 4,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "로그 망원합",
+   "자연수 조건"
+  ],
+  "summary": "a_n=log_2√(2(n+1)/(n+2))의 합이 100 이하 자연수가 되는 모든 m의 합",
+  "answer": "④",
+  "img": "items/2021-06-ga-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-가-24",
+  "year": 2021,
+  "exam": "6",
+  "track": "가",
+  "no": 24,
+  "pts": 3,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "이계 점화식",
+   "주기",
+   "개수"
+  ],
+  "summary": "a_1=9, a_2=3, a_{n+2}=a_{n+1}-a_n(주기 6)에서 |a_k|=3인 100 이하 k의 개수",
+  "answer": 33,
+  "img": "items/2021-06-ga-24.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung",
+  "rec": {
+   "order": 2,
+   "domain": "int",
+   "init": [
+    "9",
+    "3"
+   ],
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "a-b"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "9"
+   },
+   "ask": "countWhere",
+   "target": "abs(x)==3",
+   "m": 100
+  }
+ },
+ {
+  "id": "2021-6-가-26",
+  "year": 2021,
+  "exam": "6",
+  "track": "가",
+  "no": 26,
+  "pts": 4,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "S_n",
+   "항 번호 결정"
+  ],
+  "summary": "공차 2인 등차수열에서 S_k=-16, S_{k+2}=-12로 k와 첫째항을 정해 a_{2k}를 구하는 단답형",
+  "answer": 7,
+  "img": "items/2021-06-ga-26.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-나-3",
+  "year": 2021,
+  "exam": "6",
+  "track": "나",
+  "no": 3,
+  "pts": 2,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차중항"
+  ],
+  "summary": "a_1+a_3=20으로 a_2를 구함",
+  "answer": "⑤",
+  "img": "items/2021-06-na-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-나-14",
+  "year": 2021,
+  "exam": "6",
+  "track": "나",
+  "no": 14,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "첨자 규칙(3n-1, 3n, 3n+1)",
+   "항 값"
+  ],
+  "summary": "a_1=1, a_{3n-1}=2a_n+1, a_{3n}=-a_n+2, a_{3n+1}=a_n+1로 a_11+a_12+a_13을 구함",
+  "answer": "③",
+  "img": "items/2021-06-na-14.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung",
+  "choices": [
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "rec": {
+   "mode": "index",
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "n==1",
+     "ctex": "n=1",
+     "expr": "1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%3==2",
+     "ctex": "a_{3m-1}=2a_m+1",
+     "expr": "2*t((n+1)/3)+1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%3==0",
+     "ctex": "a_{3m}=-a_m+2",
+     "expr": "-t(n/3)+2"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%3==1",
+     "ctex": "a_{3m+1}=a_m+1",
+     "expr": "t((n-1)/3)+1"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "value",
+   "m": 13,
+   "target": "a(11)+a(12)+a(13)"
+  }
+ },
+ {
+  "id": "2021-6-나-18",
+  "year": 2021,
+  "exam": "6",
+  "track": "나",
+  "no": 18,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "S_n",
+   "항 번호 결정"
+  ],
+  "summary": "공차 2인 등차수열에서 S_k=-16, S_{k+2}=-12로 a_{2k}를 구함(가형 26번과 같은 조건)",
+  "answer": "②",
+  "img": "items/2021-06-na-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-나-25",
+  "year": 2021,
+  "exam": "6",
+  "track": "나",
+  "no": 25,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n 비"
+  ],
+  "summary": "a_1=1, S_6/S_3=2a_4-7(=1+r^3)으로 공비를 구해 a_7을 계산하는 단답형",
+  "answer": 64,
+  "img": "items/2021-06-na-25.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-6-나-28",
+  "year": 2021,
+  "exam": "6",
+  "track": "나",
+  "no": 28,
+  "pts": 4,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "합으로 정의된 수열",
+   "곱"
+  ],
+  "summary": "Σ(4k-3)/a_k=2n^2+7n에서 a_n을 구해 a_5a_7a_9=q/p의 p+q를 구함",
+  "answer": 58,
+  "img": "items/2021-06-na-28.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5049917&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-9-가-10",
+  "year": 2021,
+  "exam": "9",
+  "track": "가",
+  "no": 10,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "이웃 항 합 점화식",
+   "(-1)^n",
+   "처음 넘는 항"
+  ],
+  "summary": "a_1=12, a_{n+1}+a_n=(-1)^{n+1}n에서 a_k>a_1인 최소 k를 구함",
+  "answer": "④",
+  "img": "items/2021-09-ga-10.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5050887&lev=0&m=0403&s=suneung",
+  "choices": [
+   "2",
+   "4",
+   "6",
+   "8",
+   "10"
+  ],
+  "rec": {
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "(-1)^(n+1)*n-a"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "12"
+   },
+   "ask": "firstWhere",
+   "target": "x>12&&k>1",
+   "m": 200
+  }
+ },
+ {
+  "id": "2021-9-가-27",
+  "year": 2021,
+  "exam": "9",
+  "track": "가",
+  "no": 27,
+  "pts": 4,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n 차"
+  ],
+  "summary": "S_{n+3}-S_n=13×3^{n-1}로 공비와 첫째항을 구해 a_4를 계산하는 단답형",
+  "answer": 9,
+  "img": "items/2021-09-ga-27.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5050887&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-9-나-7",
+  "year": 2021,
+  "exam": "9",
+  "track": "나",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "곱 조건",
+   "부호"
+  ],
+  "summary": "공차 -3, a_3a_7=64, a_8>0으로 a_2를 구함",
+  "answer": "③",
+  "img": "items/2021-09-na-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5050887&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-9-나-21",
+  "year": 2021,
+  "exam": "9",
+  "track": "나",
+  "no": 21,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "이계 점화식",
+   "크기 비교 분기",
+   "역추적"
+  ],
+  "summary": "a_n≤a_{n+1}이면 a_{n+2}=2a_n+a_{n+1}, 아니면 a_n+a_{n+1}. a_3=2, a_6=19가 되는 모든 a_1의 합",
+  "answer": "②",
+  "img": "items/2021-09-na-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5050887&lev=0&m=0403&s=suneung",
+  "choices": [
+   "-1/2",
+   "-1/4",
+   "0",
+   "1/4",
+   "1/2"
+  ],
+  "rec": {
+   "order": 2,
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "b<=a",
+     "ctex": "a_n\\le a_{n+1}",
+     "expr": "2b+a"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "b>a",
+     "ctex": "a_n>a_{n+1}",
+     "expr": "b+a"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(3)==2&&a(6)==19",
+    "ctex": "a_3=2,\\ a_6=19",
+    "cK": 6
+   },
+   "ask": "sum",
+   "lo": "-20",
+   "hi": "20",
+   "step": "1/4",
+   "lo2": "-20",
+   "hi2": "20"
+  }
+ },
+ {
+  "id": "2021-수능-가-16",
+  "year": 2021,
+  "exam": "수능",
+  "track": "가",
+  "no": 16,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "빈칸 추론",
+   "지수함수 연계"
+  ],
+  "summary": "곡선 y=2^x 위 점의 기울기 조건에서 a_{n+1}-a_n이 일정함(등차수열)을 끌어내고 삼각형 넓이 수열을 구하는 빈칸 추론",
+  "answer": "⑤",
+  "img": "items/2021-sn-ga-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-수능-가-21",
+  "year": 2021,
+  "exam": "수능",
+  "track": "가",
+  "no": 21,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "첨자 규칙(2n, 2n+1)",
+   "a_2 자기참조",
+   "역산"
+  ],
+  "summary": "0<a_1<1, a_{2n}=a_2a_n+1, a_{2n+1}=a_2a_n-2. a_8-a_15=63일 때 a_8/a_1",
+  "answer": "②",
+  "img": "items/2021-sn-ga-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung",
+  "choices": [
+   "91",
+   "92",
+   "93",
+   "94",
+   "95"
+  ],
+  "rec": {
+   "mode": "index",
+   "domain": "real",
+   "param": "p",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "n==1",
+     "ctex": "n=1",
+     "expr": "p"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n==2",
+     "ctex": "n=2",
+     "expr": "1/(1-p)"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==0",
+     "ctex": "a_{2m}=a_2a_m+1",
+     "expr": "t(2)*t(n/2)+1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==1",
+     "ctex": "a_{2m+1}=a_2a_m-2",
+     "expr": "t(2)*t((n-1)/2)-2"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "abs(a(8)-a(15)-63)<1e-6",
+    "ctex": "a_8-a_{15}=63",
+    "cK": 15
+   },
+   "ask": "sum",
+   "target": "a(8)/a(1)",
+   "lo": "1/256",
+   "hi": "255/256",
+   "step": "1/256"
+  }
+ },
+ {
+  "id": "2021-수능-가-25",
+  "year": 2021,
+  "exam": "수능",
+  "track": "가",
+  "no": 25,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "Σk·a_k",
+   "등차"
+  ],
+  "summary": "첫째항 3, 5항 합 55로 공차를 정해 Σk(a_k-3)을 구하는 단답형",
+  "answer": 160,
+  "img": "items/2021-sn-ga-25.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-수능-나-2",
+  "year": 2021,
+  "exam": "수능",
+  "track": "나",
+  "no": 2,
+  "pts": 2,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "기본"
+  ],
+  "summary": "첫째항 1/8, a_3/a_2=2로 a_5를 구함",
+  "answer": "④",
+  "img": "items/2021-sn-na-02.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-수능-나-10",
+  "year": 2021,
+  "exam": "수능",
+  "track": "나",
+  "no": 10,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "Σa_k, Σb_k 값으로 Σ(2a_k-b_k+4)를 구함",
+  "answer": "⑤",
+  "img": "items/2021-sn-na-10.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-수능-나-12",
+  "year": 2021,
+  "exam": "수능",
+  "track": "나",
+  "no": 12,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "망원합"
+  ],
+  "summary": "Σ(a_k-a_{k+1})=-n^2+n에서 a_{n+1}=a_1+n^2-n으로 a_11을 구함",
+  "answer": "②",
+  "img": "items/2021-sn-na-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2021-수능-나-21",
+  "year": 2021,
+  "exam": "수능",
+  "track": "나",
+  "no": 21,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "첨자 규칙(2n, 2n+1)",
+   "a_2 자기참조",
+   "역산"
+  ],
+  "summary": "가형 21번과 같은 정의에서 a_7=2일 때 a_25를 구함",
+  "answer": "③",
+  "img": "items/2021-sn-na-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5061634&lev=0&m=0403&s=suneung",
+  "choices": [
+   "78",
+   "80",
+   "82",
+   "84",
+   "86"
+  ],
+  "rec": {
+   "mode": "index",
+   "domain": "real",
+   "param": "p",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "n==1",
+     "ctex": "n=1",
+     "expr": "p"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n==2",
+     "ctex": "n=2",
+     "expr": "1/(1-p)"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==0",
+     "ctex": "a_{2m}=a_2a_m+1",
+     "expr": "t(2)*t(n/2)+1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==1",
+     "ctex": "a_{2m+1}=a_2a_m-2",
+     "expr": "t(2)*t((n-1)/2)-2"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "abs(a(7)-2)<1e-6",
+    "ctex": "a_7=2",
+    "cK": 25
+   },
+   "ask": "sum",
+   "target": "a(25)",
+   "lo": "1/256",
+   "hi": "255/256",
+   "step": "1/256"
+  }
+ },
+ {
+  "id": "2022-6-공통-7",
+  "year": 2022,
+  "exam": "6",
+  "track": "공통",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "S_n"
+  ],
+  "summary": "첫째항 2인 등차수열에서 a_6와 S_3-S_2(=a_3)의 관계로 공차를 정하고 S_10을 구함",
+  "answer": "②",
+  "img": "items/2022-06-c-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5063573&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-6-공통-9",
+  "year": 2022,
+  "exam": "6",
+  "track": "공통",
+  "no": 9,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "n 홀짝 분기",
+   "역추적",
+   "분수"
+  ],
+  "summary": "n의 홀짝에 따라 역수(1/a_n)와 8배가 번갈아 적용되는 점화식. a_12 값에서 거꾸로 a_1, a_4를 구함",
+  "answer": "⑤",
+  "img": "items/2022-06-c-09.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5063573&lev=0&m=0403&s=suneung",
+  "choices": [
+   "3/4",
+   "9/4",
+   "5/2",
+   "17/4",
+   "9/2"
+  ],
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "nodd",
+     "expr": "1/a"
+    },
+    {
+     "kind": "neven",
+     "expr": "8a"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 12,
+    "c": "1/2"
+   },
+   "ask": "sum",
+   "lo": "1/64",
+   "hi": "64",
+   "step": "1/64",
+   "target": "a(1)+a(4)"
+  }
+ },
+ {
+  "id": "2022-6-공통-18",
+  "year": 2022,
+  "exam": "6",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "양수 조건"
+  ],
+  "summary": "양수 등비수열에서 a_2 값과 a_7, a_5의 비로 공비를 정해 a_6을 구하는 단답형",
+  "answer": 4,
+  "img": "items/2022-06-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5063573&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-9-공통-3",
+  "year": 2022,
+  "exam": "9",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "곱 조건"
+  ],
+  "summary": "등비수열의 첫째항과 a_2a_4 값으로 공비의 거듭제곱을 구해 a_7/a_3을 계산",
+  "answer": "⑤",
+  "img": "items/2022-09-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5064694&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-9-공통-7",
+  "year": 2022,
+  "exam": "9",
+  "track": "공통",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "망원합",
+   "부분분수"
+  ],
+  "summary": "(a_{k+1}-a_k)/(a_k a_{k+1})의 합이 1/n인 조건을 부분분수로 바꿔 1/a_1-1/a_{n+1}을 얻고 a_13을 구함",
+  "answer": "④",
+  "img": "items/2022-09-c-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5064694&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-9-공통-13",
+  "year": 2022,
+  "exam": "9",
+  "track": "공통",
+  "no": 13,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "절댓값",
+   "합의 최솟값",
+   "조건 만족 d"
+  ],
+  "summary": "첫째항 -45, 자연수 공차 d. |a_m|=|a_{m+3}|인 m이 있고 모든 n에서 S_n>-100이 되도록 하는 d의 합",
+  "answer": "②",
+  "img": "items/2022-09-c-13.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5064694&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-9-공통-15",
+  "year": 2022,
+  "exam": "9",
+  "track": "공통",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "구간별 일차식",
+   "실수",
+   "역추적",
+   "합 조건"
+  ],
+  "summary": "|a_1|≤1에서 구간별 일차식(텐트형) 점화식. a_5+a_6=0이고 S_5>0이 되도록 하는 모든 a_1의 합",
+  "answer": "①",
+  "img": "items/2022-09-c-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5064694&lev=0&m=0403&s=suneung",
+  "choices": [
+   "9/2",
+   "5",
+   "11/2",
+   "6",
+   "13/2"
+  ],
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "lt",
+     "k": "-1/2",
+     "expr": "-2a-2"
+    },
+    {
+     "kind": "le",
+     "k": "1/2",
+     "expr": "2a"
+    },
+    {
+     "kind": "gt",
+     "k": "1/2",
+     "expr": "-2a+2"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(5)+a(6)==0&&S(5)>0",
+    "ctex": "a_5+a_6=0,\\ \\sum_{k=1}^{5}a_k>0",
+    "cK": 6
+   },
+   "ask": "sum",
+   "lo": "-1",
+   "hi": "1",
+   "step": "1/256"
+  }
+ },
+ {
+  "id": "2022-9-공통-18",
+  "year": 2022,
+  "exam": "9",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "두 수열 합의 일차결합 조건 두 개로 Σb_k를 구해 Σ(b_k-1/2)를 계산하는 단답형",
+  "answer": 9,
+  "img": "items/2022-09-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5064694&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-수능-공통-3",
+  "year": 2022,
+  "exam": "수능",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_2와 a_4+a_6 값으로 첫째항과 공차를 정해 a_10을 구함",
+  "answer": "⑤",
+  "img": "items/2022-sn-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5070165&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-수능-공통-5",
+  "year": 2022,
+  "exam": "수능",
+  "track": "공통",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "크기 비교 분기",
+   "첫째항 고정",
+   "합"
+  ],
+  "summary": "첫째항 1, a_n<7이면 2배, a_n≥7이면 7을 빼는 점화식으로 처음 8개 항의 합을 구함",
+  "answer": "①",
+  "img": "items/2022-sn-c-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5070165&lev=0&m=0403&s=suneung",
+  "choices": [
+   "30",
+   "32",
+   "34",
+   "36",
+   "38"
+  ],
+  "rec": {
+   "domain": "nat",
+   "pieces": [
+    {
+     "kind": "lt",
+     "k": "7",
+     "expr": "2a"
+    },
+    {
+     "kind": "ge",
+     "k": "7",
+     "expr": "a-7"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "Sm",
+   "m": 8
+  }
+ },
+ {
+  "id": "2022-수능-공통-18",
+  "year": 2022,
+  "exam": "수능",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성",
+   "항 구하기"
+  ],
+  "summary": "범위가 다른 Σ 조건 두 개를 연립해 a_8을 구하는 단답형",
+  "answer": 12,
+  "img": "items/2022-sn-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5070165&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2022-수능-공통-21",
+  "year": 2022,
+  "exam": "수능",
+  "track": "공통",
+  "no": 21,
+  "pts": 4,
+  "format": "sa",
+  "type": "gp",
+  "tags": [
+   "절댓값 점화",
+   "부호 선택",
+   "합 조건"
+  ],
+  "summary": "|a_1|=2, |a_{n+1}|=2|a_n|으로 크기만 정해진 수열에서 S_10=-14가 되도록 부호를 정해 홀수번째 항의 합을 구함",
+  "answer": 678,
+  "img": "items/2022-sn-c-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5070165&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-6-공통-5",
+  "year": 2023,
+  "exam": "6",
+  "track": "공통",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "양수 조건"
+  ],
+  "summary": "양수 등비수열의 첫째항과 a_2+a_3 값으로 공비를 구해 a_6+a_7을 계산",
+  "answer": "③",
+  "img": "items/2023-06-c-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5076593&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-6-공통-12",
+  "year": 2023,
+  "exam": "6",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "절댓값 합",
+   "부호 변화"
+  ],
+  "summary": "공차 3인 등차수열에서 a_5a_7<0(부호가 바뀌는 위치)과 절댓값 합 조건으로 a_10을 구함",
+  "answer": "③",
+  "img": "items/2023-06-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5076593&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-6-공통-15",
+  "year": 2023,
+  "exam": "6",
+  "track": "공통",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "부호 분기",
+   "매개변수 k",
+   "주기"
+  ],
+  "summary": "a_1=0, a_n≤0이면 1/(k+1)을 더하고 양수이면 1/k을 빼는 점화식. a_22=0이 되도록 하는 자연수 k의 합",
+  "answer": "②",
+  "img": "items/2023-06-c-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5076593&lev=0&m=0403&s=suneung",
+  "choices": [
+   "12",
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "rec": {
+   "domain": "real",
+   "param": "p",
+   "pieces": [
+    {
+     "kind": "le",
+     "k": "0",
+     "expr": "a+1/(p+1)"
+    },
+    {
+     "kind": "gt",
+     "k": "0",
+     "expr": "a-1/p"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 22,
+    "c": "0"
+   },
+   "ask": "sum",
+   "a1": "0",
+   "lo": "1",
+   "hi": "300",
+   "step": "1"
+  }
+ },
+ {
+  "id": "2023-9-공통-5",
+  "year": 2023,
+  "exam": "9",
+  "track": "공통",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_1=2a_5와 a_8+a_12 값으로 공차를 정해 a_2를 구함",
+  "answer": "③",
+  "img": "items/2023-09-c-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5077482&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-9-공통-7",
+  "year": 2023,
+  "exam": "9",
+  "track": "공통",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "sn",
+  "tags": [
+   "S_n과 a_n",
+   "분수"
+  ],
+  "summary": "S_n=1/(n(n+1))로 주어진 수열에서 S_k-a_k=S_{k-1}임을 이용해 합을 구함",
+  "answer": "⑤",
+  "img": "items/2023-09-c-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5077482&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-9-공통-15",
+  "year": 2023,
+  "exam": "9",
+  "track": "공통",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "절댓값 분기",
+   "부분 등비",
+   "개수 세기"
+  ],
+  "summary": "|a_n|<5이면 3을 더하고 |a_n|≥5이면 -1/2배. a_{4k}=r^k(0<|r|<1)인 조건에서 |a_m|≥5인 m의 개수와 a_1을 구함",
+  "answer": "③",
+  "img": "items/2023-09-c-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5077482&lev=0&m=0403&s=suneung",
+  "choices": [
+   "8",
+   "10",
+   "12",
+   "14",
+   "16"
+  ],
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "abs(a)<5",
+     "ctex": "|a_n|<5",
+     "expr": "a+3"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "abs(a)>=5",
+     "ctex": "|a_n|\\ge 5",
+     "expr": "-a/2"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(1)<0&&abs(a(4))<1&&a(4)!=0&&abs(a(8)-a(4)^2)<1e-9&&abs(a(12)-a(4)^3)<1e-9",
+    "ctex": "a_{4k}=r^k",
+    "cK": 12
+   },
+   "ask": "sum",
+   "lo": "-40",
+   "hi": "-1/64",
+   "step": "1/64",
+   "note": "엔진은 조건을 만족하는 a_1만 찾습니다. p(|a_m|≥5인 m의 개수)는 그래프 탭에서 세어 더하세요.",
+   "partial": true
+  }
+ },
+ {
+  "id": "2023-9-공통-18",
+  "year": 2023,
+  "exam": "9",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성",
+   "상수"
+  ],
+  "summary": "Σa_k 값과 Σca_k=65+Σc 조건으로 상수 c를 구하는 단답형",
+  "answer": 13,
+  "img": "items/2023-09-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5077482&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-수능-공통-3",
+  "year": 2023,
+  "exam": "수능",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "연립"
+  ],
+  "summary": "공비가 양수인 등비수열에서 a_2+a_4, a_4+a_6 값의 비로 공비를 구해 a_1을 계산",
+  "answer": "①",
+  "img": "items/2023-sn-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5080828&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-수능-공통-7",
+  "year": 2023,
+  "exam": "수능",
+  "track": "공통",
+  "no": 7,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "유리화 망원합",
+   "등차"
+  ],
+  "summary": "첫째항과 공차가 같은 양항 등차수열에서 1/(√a_k+√a_{k+1})의 합을 유리화해 망원합으로 만들고 a_4를 구함",
+  "answer": "④",
+  "img": "items/2023-sn-c-07.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5080828&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2023-수능-공통-15",
+  "year": 2023,
+  "exam": "수능",
+  "track": "공통",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "이계 점화식",
+   "3의 배수 분기",
+   "역추적",
+   "최대·최소"
+  ],
+  "summary": "모든 항이 자연수, a_7=40, a_{n+2}는 a_{n+1}이 3의 배수인지에 따라 a_{n+1}+a_n 또는 a_{n+1}/3. a_9의 최댓값과 최솟값의 합",
+  "answer": "⑤",
+  "img": "items/2023-sn-c-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5080828&lev=0&m=0403&s=suneung",
+  "choices": [
+   "216",
+   "218",
+   "220",
+   "222",
+   "224"
+  ],
+  "rec": {
+   "order": 2,
+   "domain": "nat",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "a%3!=0",
+     "ctex": "a_{n+1}\\text{이 3의 배수가 아닌 경우}",
+     "expr": "a+b"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "a%3==0",
+     "ctex": "a_{n+1}\\text{이 3의 배수인 경우}",
+     "expr": "a/3"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(7)==40",
+    "ctex": "a_7=40",
+    "cK": 9
+   },
+   "ask": "maxPlusMin",
+   "target": "a(9)",
+   "lo": "1",
+   "hi": "300",
+   "lo2": "1",
+   "hi2": "300"
+  }
+ },
+ {
+  "id": "2023-수능-공통-18",
+  "year": 2023,
+  "exam": "수능",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "두 Σ 조건을 연립해 Σb_k를 구하는 단답형",
+  "answer": 22,
+  "img": "items/2023-sn-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5080828&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-6-공통-3",
+  "year": 2024,
+  "exam": "6",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "Σ(2a_k+3) 값으로 Σa_k를 구함",
+  "answer": "②",
+  "img": "items/2024-06-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5084522&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-6-공통-9",
+  "year": 2024,
+  "exam": "6",
+  "track": "공통",
+  "no": 9,
+  "pts": 4,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "합으로 정의된 수열",
+   "분수"
+  ],
+  "summary": "Σ1/((2k-1)a_k)=n^2+2n에서 차를 이용해 a_n을 구하고 부분분수로 Σa_n을 계산",
+  "answer": "①",
+  "img": "items/2024-06-c-09.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5084522&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-6-공통-12",
+  "year": 2024,
+  "exam": "6",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "집합",
+   "교집합 원소 수",
+   "경우 나누기"
+  ],
+  "summary": "a_2=-4인 등차수열과 b_n=a_n+a_{n+1}로 만든 두 집합의 교집합 원소가 3개가 되는 모든 경우의 a_20 합",
+  "answer": "⑤",
+  "img": "items/2024-06-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5084522&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-6-공통-15",
+  "year": 2024,
+  "exam": "6",
+  "track": "공통",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "부호 분기",
+   "매개변수 k",
+   "n 포함 식"
+  ],
+  "summary": "a_1=k, a_n≤0이면 a_n+2n-k, 양수이면 a_n-2n-k. a_3a_4a_5a_6<0이 되도록 하는 모든 k의 합",
+  "answer": "②",
+  "img": "items/2024-06-c-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5084522&lev=0&m=0403&s=suneung",
+  "choices": [
+   "10",
+   "14",
+   "18",
+   "22",
+   "26"
+  ],
+  "rec": {
+   "domain": "int",
+   "param": "p",
+   "pieces": [
+    {
+     "kind": "le",
+     "k": "0",
+     "expr": "a+2n-p"
+    },
+    {
+     "kind": "gt",
+     "k": "0",
+     "expr": "a-2n-p"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(3)*a(4)*a(5)*a(6)<0",
+    "ctex": "a_3\\times a_4\\times a_5\\times a_6<0",
+    "cK": 6
+   },
+   "ask": "sum",
+   "a1": "p",
+   "lo": "1",
+   "hi": "200",
+   "step": "1"
+  }
+ },
+ {
+  "id": "2024-9-공통-5",
+  "year": 2024,
+  "exam": "9",
+  "track": "공통",
+  "no": 5,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "양수 조건"
+  ],
+  "summary": "양수 등비수열에서 a_3a_8/a_6과 a_5+a_7 값으로 첫째항과 공비를 구해 a_11을 계산",
+  "answer": "⑤",
+  "img": "items/2024-09-c-05.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5085156&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-9-공통-12",
+  "year": 2024,
+  "exam": "9",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "홀짝 분기",
+   "역추적",
+   "두 항 조건"
+  ],
+  "summary": "첫째항 자연수, 홀수면 1을 더하고 짝수면 반으로. a_2+a_4=40이 되도록 하는 모든 a_1의 합",
+  "answer": "①",
+  "img": "items/2024-09-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5085156&lev=0&m=0403&s=suneung",
+  "choices": [
+   "172",
+   "175",
+   "178",
+   "181",
+   "184"
+  ],
+  "rec": {
+   "domain": "nat",
+   "pieces": [
+    {
+     "kind": "odd",
+     "expr": "a+1"
+    },
+    {
+     "kind": "even",
+     "expr": "a/2"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(2)+a(4)==40",
+    "ctex": "a_2+a_4=40",
+    "cK": 4
+   },
+   "ask": "sum",
+   "lo": "1",
+   "hi": "2000"
+  }
+ },
+ {
+  "id": "2024-9-공통-17",
+  "year": 2024,
+  "exam": "9",
+  "track": "공통",
+  "no": 17,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "두 Σ 조건으로 Σ(a_k-b_k)를 구하는 단답형",
+  "answer": 24,
+  "img": "items/2024-09-c-17.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5085156&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-9-공통-21",
+  "year": 2024,
+  "exam": "9",
+  "track": "공통",
+  "no": 21,
+  "pts": 4,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "S_n의 합",
+   "배수 조건"
+  ],
+  "summary": "모든 항이 자연수인 등차수열에서 a_7이 13의 배수이고 ΣS_k(k=1..7)=644일 때 a_2를 구함",
+  "answer": 19,
+  "img": "items/2024-09-c-21.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5085156&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-수능-공통-6",
+  "year": 2024,
+  "exam": "수능",
+  "track": "공통",
+  "no": 6,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n"
+  ],
+  "summary": "등비수열에서 S_4-S_2=3a_4로 공비를 정하고 a_5 값으로 a_1+a_2를 구함",
+  "answer": "④",
+  "img": "items/2024-sn-c-06.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5086092&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-수능-공통-11",
+  "year": 2024,
+  "exam": "수능",
+  "track": "공통",
+  "no": 11,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "절댓값",
+   "부분분수 망원합"
+  ],
+  "summary": "공차가 0이 아닌 등차수열에서 |a_6|=a_8과 Σ1/(a_ka_{k+1})=5/96로 첫째항과 공차를 정해 S_15를 구함",
+  "answer": "①",
+  "img": "items/2024-sn-c-11.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5086092&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2024-수능-공통-15",
+  "year": 2024,
+  "exam": "수능",
+  "track": "공통",
+  "no": 15,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "홀짝 분기",
+   "거듭제곱",
+   "역추적",
+   "두 항 조건"
+  ],
+  "summary": "첫째항 자연수, 홀수면 2^{a_n}, 짝수면 반으로. a_6+a_7=3이 되도록 하는 모든 a_1의 합",
+  "answer": "③",
+  "img": "items/2024-sn-c-15.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5086092&lev=0&m=0403&s=suneung",
+  "choices": [
+   "139",
+   "146",
+   "153",
+   "160",
+   "167"
+  ],
+  "rec": {
+   "domain": "nat",
+   "pieces": [
+    {
+     "kind": "odd",
+     "expr": "2^a"
+    },
+    {
+     "kind": "even",
+     "expr": "a/2"
+    }
+   ],
+   "cond": {
+    "kind": "ak2",
+    "k": 6,
+    "c": "3"
+   },
+   "ask": "sum",
+   "lo": "1",
+   "hi": "2000"
+  }
+ },
+ {
+  "id": "2024-수능-공통-18",
+  "year": 2024,
+  "exam": "수능",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "두 Σ 조건을 연립해 Σb_k를 구하는 단답형",
+  "answer": 9,
+  "img": "items/2024-sn-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5086092&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-6-공통-3",
+  "year": 2025,
+  "exam": "6",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성",
+   "항 추가"
+  ],
+  "summary": "Σ(a_k+1) 값과 a_6로 Σa_k(6항)를 구함",
+  "answer": "③",
+  "img": "items/2025-06-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5086962&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-6-공통-8",
+  "year": 2025,
+  "exam": "6",
+  "track": "공통",
+  "no": 8,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "부호 조건"
+  ],
+  "summary": "a_1a_2<0(공비 음수)인 등비수열에서 a_6과 2a_8-3a_7 값으로 공비를 정해 a_9+a_11을 구함",
+  "answer": "①",
+  "img": "items/2025-06-c-08.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5086962&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-6-공통-22",
+  "year": 2025,
+  "exam": "6",
+  "track": "공통",
+  "no": 22,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "앞 항 참조",
+   "제곱수 조건",
+   "역추적",
+   "곱"
+  ],
+  "summary": "a_2=-a_1이고 n≥2에서 √n이 자연수이고 a_n>0이면 a_n-√n·a_{√n}, 그 외에는 1을 더함. a_15=1이 되도록 하는 모든 a_1의 곱",
+  "answer": 231,
+  "img": "items/2025-06-c-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5086962&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "real",
+   "init": [
+    "x",
+    "-x"
+   ],
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "isq(n)&&a>0",
+     "ctex": "\\sqrt{n}\\text{이 자연수이고 }a_n>0",
+     "expr": "a-sqrt(n)*t(sqrt(n))"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "!(isq(n)&&a>0)",
+     "ctex": "\\text{그 외의 경우}",
+     "expr": "a+1"
+    }
+   ],
+   "cond": {
+    "kind": "ak",
+    "k": 15,
+    "c": "1"
+   },
+   "ask": "product",
+   "lo": "-60",
+   "hi": "60",
+   "step": "1/4"
+  }
+ },
+ {
+  "id": "2025-9-공통-3",
+  "year": 2025,
+  "exam": "9",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "곱 조건"
+  ],
+  "summary": "실수 등비수열에서 a_2a_3과 a_4 값으로 a_6을 구함",
+  "answer": "④",
+  "img": "items/2025-09-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5087696&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-9-공통-12",
+  "year": 2025,
+  "exam": "9",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "교대합",
+   "등차"
+  ],
+  "summary": "등차수열 a_n과 b_n=Σ(-1)^{k+1}a_k에서 b_2, b_3+b_7 조건으로 공차를 정해 b_1부터 b_9까지의 합을 구함",
+  "answer": "②",
+  "img": "items/2025-09-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5087696&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-9-공통-18",
+  "year": 2025,
+  "exam": "9",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "Σ 첨자 이동"
+  ],
+  "summary": "Σka_k와 Σka_{k+1}의 차로 Σa_k를 구하는 단답형",
+  "answer": 29,
+  "img": "items/2025-09-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5087696&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-9-공통-22",
+  "year": 2025,
+  "exam": "9",
+  "track": "공통",
+  "no": 22,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "선택형 점화(두 갈래)",
+   "매개변수 k",
+   "부호 조건"
+  ],
+  "summary": "a_1=k, 매 단계 a_{n+1}=a_n-2k/3 또는 a_{n+1}=-ka_n 중 하나. a_2a_3<0이고 a_5=0이 되는 모든 양수 k에 대해 k^2의 합",
+  "answer": 8,
+  "img": "items/2025-09-c-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5087696&lev=0&m=0403&s=suneung",
+  "rec": {
+   "mode": "choice",
+   "domain": "real",
+   "param": "p",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "a-2p/3"
+    },
+    {
+     "kind": "always",
+     "expr": "-p*a"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(2)*a(3)<0&&a(5)==0",
+    "ctex": "a_2a_3<0,\\ a_5=0",
+    "cK": 5
+   },
+   "ask": "sumsq",
+   "a1": "p",
+   "lo": "1/12",
+   "hi": "12",
+   "step": "1/12",
+   "note": "k가 무리수일 수 있어 격자 탐색으로는 일부 해만 찾습니다. 갈래 나무로 구조를 살펴보는 용도로 쓰세요.",
+   "partial": true
+  }
+ },
+ {
+  "id": "2025-수능-공통-3",
+  "year": 2025,
+  "exam": "수능",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "매개변수"
+  ],
+  "summary": "첫째항과 공비가 모두 k인 등비수열에서 a_4/a_2+a_2/a_1=30으로 k를 구함",
+  "answer": "⑤",
+  "img": "items/2025-sn-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5089363&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-수능-공통-12",
+  "year": 2025,
+  "exam": "수능",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "합으로 정의된 수열",
+   "등차와 결합"
+  ],
+  "summary": "a_1=2, b_1=2인 등차수열 b_n과 Σa_k/b_{k+1}=n^2/2에서 a_n을 구해 처음 5개 항의 합을 계산",
+  "answer": "①",
+  "img": "items/2025-sn-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5089363&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-수능-공통-18",
+  "year": 2025,
+  "exam": "수능",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "sum",
+  "tags": [
+   "주기",
+   "항 묶기"
+  ],
+  "summary": "a_n+a_{n+4}=12에서 4항 간격으로 짝지어 처음 16개 항의 합을 구하는 단답형",
+  "answer": 96,
+  "img": "items/2025-sn-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5089363&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2025-수능-공통-22",
+  "year": 2025,
+  "exam": "수능",
+  "track": "공통",
+  "no": 22,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "절댓값 홀짝 분기",
+   "정수",
+   "최소 m 조건"
+  ],
+  "summary": "모든 항이 정수, |a_n|이 홀수면 3을 빼고 0이거나 |a_n|이 짝수면 반으로. |a_m|=|a_{m+2}|인 m의 최솟값이 3인 모든 수열의 |a_1| 합",
+  "answer": 64,
+  "img": "items/2025-sn-c-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5089363&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "abs(a)%2==1",
+     "ctex": "|a_n|\\text{이 홀수인 경우}",
+     "expr": "a-3"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "abs(a)%2==0",
+     "ctex": "a_n=0\\text{ 또는 }|a_n|\\text{이 짝수인 경우}",
+     "expr": "a/2"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "abs(a(3))==abs(a(5))&&abs(a(1))!=abs(a(3))&&abs(a(2))!=abs(a(4))",
+    "ctex": "\\min\\{m : |a_m|=|a_{m+2}|\\}=3",
+    "cK": 5
+   },
+   "ask": "sum",
+   "target": "abs(a(1))",
+   "lo": "-2000",
+   "hi": "2000",
+   "distinct": "sequence"
+  }
+ },
+ {
+  "id": "2026-6-공통-3",
+  "year": 2026,
+  "exam": "6",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "Σa_k 값으로 Σ(2a_k+1)을 구함",
+  "answer": "③",
+  "img": "items/2026-06-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5090183&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-6-공통-12",
+  "year": 2026,
+  "exam": "6",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "rec",
+  "tags": [
+   "선택형 점화(두 갈래)",
+   "최댓값"
+  ],
+  "summary": "매 단계 a_{n+1}=a_n-3 또는 a_{n+1}=2a_n. a_1=a_3인 모든 수열에 대해 a_4의 최댓값",
+  "answer": "②",
+  "img": "items/2026-06-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5090183&lev=0&m=0403&s=suneung",
+  "choices": [
+   "9",
+   "12",
+   "15",
+   "18",
+   "21"
+  ],
+  "rec": {
+   "mode": "choice",
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "a-3"
+    },
+    {
+     "kind": "always",
+     "expr": "2a"
+    }
+   ],
+   "cond": {
+    "kind": "custom",
+    "cexpr": "a(1)==a(3)",
+    "ctex": "a_1=a_3",
+    "cK": 4
+   },
+   "ask": "max",
+   "target": "a(4)",
+   "lo": "-20",
+   "hi": "20",
+   "step": "1/4"
+  }
+ },
+ {
+  "id": "2026-6-공통-20",
+  "year": 2026,
+  "exam": "6",
+  "track": "공통",
+  "no": 20,
+  "pts": 4,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "빈칸 추론",
+   "함수 연계",
+   "주기"
+  ],
+  "summary": "주기함수 f에서 f(f(x))=f(x)의 근을 크기순으로 나열한 수열을 세 갈래 등차수열로 나누어 a_20+a_21+a_22를 구하는 빈칸 추론",
+  "answer": 85,
+  "img": "items/2026-06-c-20.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5090183&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-9-공통-3",
+  "year": 2026,
+  "exam": "9",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "Σ(2a_k-1) 값으로 Σa_k를 구함",
+  "answer": "⑤",
+  "img": "items/2026-09-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5091404&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-9-공통-10",
+  "year": 2026,
+  "exam": "9",
+  "track": "공통",
+  "no": 10,
+  "pts": 4,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n 교대합"
+  ],
+  "summary": "a_2=1인 양수 등비수열에서 Σ(-1)^kS_k=21로 공비를 정하고 S_2+S_7을 구함",
+  "answer": "③",
+  "img": "items/2026-09-c-10.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5091404&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-9-공통-16",
+  "year": 2026,
+  "exam": "9",
+  "track": "공통",
+  "no": 16,
+  "pts": 3,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "n 포함 점화식",
+   "첫째항 고정"
+  ],
+  "summary": "a_1=1, a_{n+1}=na_n+2에서 a_3을 구하는 단답형",
+  "answer": 8,
+  "img": "items/2026-09-c-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5091404&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "n*a+2"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "am",
+   "m": 3
+  }
+ },
+ {
+  "id": "2026-9-공통-18",
+  "year": 2026,
+  "exam": "9",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_3과 2a_5-a_4 값으로 a_11을 구하는 단답형",
+  "answer": 30,
+  "img": "items/2026-09-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5091404&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-수능-공통-3",
+  "year": 2026,
+  "exam": "수능",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "Σ(2a_k-k)=0에서 Σa_k를 구함",
+  "answer": "⑤",
+  "img": "items/2026-sn-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5093800&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-수능-공통-12",
+  "year": 2026,
+  "exam": "수능",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "3항 간격 묶음"
+  ],
+  "summary": "2(a_1+a_4+a_7)=a_4+a_7+a_10=6에서 r^3을 구해 a_10을 계산",
+  "answer": "②",
+  "img": "items/2026-sn-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5093800&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2026-수능-공통-16",
+  "year": 2026,
+  "exam": "수능",
+  "track": "공통",
+  "no": 16,
+  "pts": 3,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "n 포함 점화식",
+   "첫째항 고정"
+  ],
+  "summary": "a_1=1, a_{n+1}=n^2a_n+1에서 a_3을 구하는 단답형",
+  "answer": 9,
+  "img": "items/2026-sn-c-16.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5093800&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "real",
+   "pieces": [
+    {
+     "kind": "always",
+     "expr": "n^2*a+1"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "am",
+   "m": 3
+  }
+ },
+ {
+  "id": "2026-수능-공통-20",
+  "year": 2026,
+  "exam": "수능",
+  "track": "공통",
+  "no": 20,
+  "pts": 4,
+  "format": "sa",
+  "type": "sn",
+  "tags": [
+   "합과 일반항",
+   "빈칸 추론"
+  ],
+  "summary": "a_1=7, n≥2에서 Σa_k=(2/3)a_n+n^2/6-n/6+10. a_{n+1}=S_{n+1}-S_n으로 이웃 항 관계를 세워 Σa_k(12항)+Σa_{2k+1}을 구하는 빈칸 추론",
+  "answer": 130,
+  "img": "items/2026-sn-c-20.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5093800&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-6-공통-3",
+  "year": 2027,
+  "exam": "6",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "sum",
+  "tags": [
+   "Σ 선형성"
+  ],
+  "summary": "두 Σ 조건을 빼서 Σa_k를 구함",
+  "answer": "④",
+  "img": "items/2027-06-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5095397&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-6-공통-12",
+  "year": 2027,
+  "exam": "6",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "곱 조건",
+   "양수 공비"
+  ],
+  "summary": "2a_1(a_1+a_3)=5a_2(a_1+a_2)=20에서 공비와 첫째항을 구해 a_1×a_6을 계산",
+  "answer": "①",
+  "img": "items/2027-06-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5095397&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-6-공통-18",
+  "year": 2027,
+  "exam": "6",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_6과 a_5=a_2-6으로 공차를 구해 a_1을 계산하는 단답형",
+  "answer": 15,
+  "img": "items/2027-06-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5095397&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-6-공통-22",
+  "year": 2027,
+  "exam": "6",
+  "track": "공통",
+  "no": 22,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "첨자 규칙(2n, 4n+1, 4n+3)",
+   "값 세기"
+  ],
+  "summary": "a_1=1, a_3=4, a_{2n}=a_n+1, a_{4n+1}=a_{4n+3}=a_n+4로 정의된 수열에서 a_k=10인 k의 개수",
+  "answer": 32,
+  "img": "items/2027-06-c-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5095397&lev=0&m=0403&s=suneung",
+  "rec": {
+   "mode": "index",
+   "domain": "int",
+   "pieces": [
+    {
+     "kind": "custom",
+     "cexpr": "n==1",
+     "ctex": "n=1",
+     "expr": "1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n==3",
+     "ctex": "n=3",
+     "expr": "4"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%2==0",
+     "ctex": "a_{2m}",
+     "expr": "t(n/2)+1"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%4==1",
+     "ctex": "a_{4m+1}",
+     "expr": "t((n-1)/4)+4"
+    },
+    {
+     "kind": "custom",
+     "cexpr": "n%4==3",
+     "ctex": "a_{4m+3}",
+     "expr": "t((n-3)/4)+4"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "1"
+   },
+   "ask": "countWhere",
+   "target": "x==10",
+   "m": 5000
+  }
+ },
+ {
+  "id": "2027-9-공통-3",
+  "year": 2027,
+  "exam": "9",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "등차",
+   "기본"
+  ],
+  "summary": "a_2와 a_10-a_7 값으로 공차를 구해 a_7을 계산",
+  "answer": "②",
+  "img": "items/2027-09-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5096542&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-9-공통-8",
+  "year": 2027,
+  "exam": "9",
+  "track": "공통",
+  "no": 8,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "S_n 비"
+  ],
+  "summary": "양수 등비수열에서 S_3/(a_1+2a_2)=7/3으로 공비를 구해 a_8/a_6을 계산",
+  "answer": "③",
+  "img": "items/2027-09-c-08.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5096542&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-9-공통-18",
+  "year": 2027,
+  "exam": "9",
+  "track": "공통",
+  "no": 18,
+  "pts": 3,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "홀짝 분기",
+   "첫째항 고정"
+  ],
+  "summary": "a_1=28, 짝수면 반으로, 홀수면 2a_n+12로 a_6을 구하는 단답형",
+  "answer": 38,
+  "img": "items/2027-09-c-18.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500236&boardSeq=5096542&lev=0&m=0403&s=suneung",
+  "rec": {
+   "domain": "nat",
+   "pieces": [
+    {
+     "kind": "even",
+     "expr": "a/2"
+    },
+    {
+     "kind": "odd",
+     "expr": "2a+12"
+    }
+   ],
+   "cond": {
+    "kind": "fixed",
+    "c": "28"
+   },
+   "ask": "am",
+   "m": 6
+  }
+ },
+ {
+  "id": "2027-수능-공통-3",
+  "year": 2027,
+  "exam": "수능",
+  "track": "공통",
+  "no": 3,
+  "pts": 3,
+  "format": "mc",
+  "type": "gp",
+  "tags": [
+   "등비",
+   "양수 조건"
+  ],
+  "summary": "a_1=1, a_5=3a_3인 양수 등비수열에서 a_7을 구함",
+  "answer": "③",
+  "img": "items/2027-sn-c-03.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5101282&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-수능-공통-12",
+  "year": 2027,
+  "exam": "수능",
+  "track": "공통",
+  "no": 12,
+  "pts": 4,
+  "format": "mc",
+  "type": "ap",
+  "tags": [
+   "절댓값",
+   "S_n 차"
+  ],
+  "summary": "a_3=|a_8|, S_3=S_8+15인 등차수열에서 S_4를 구함",
+  "answer": "③",
+  "img": "items/2027-sn-c-12.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5101282&lev=0&m=0403&s=suneung"
+ },
+ {
+  "id": "2027-수능-공통-22",
+  "year": 2027,
+  "exam": "수능",
+  "track": "공통",
+  "no": 22,
+  "pts": 4,
+  "format": "sa",
+  "type": "rec",
+  "tags": [
+   "주기(6과 9 → 3)",
+   "로그 합",
+   "분수 합"
+  ],
+  "summary": "양수 수열이 a_n=a_{n+6}=a_{n+9}를 만족해 주기 3이 됨을 찾고, 일차 조건·Σa_k·Σlog_2 a_k 조건으로 세 값을 정해 Σ1/(a_ka_{k+1})을 구함",
+  "answer": 98,
+  "img": "items/2027-sn-c-22.png",
+  "ref": "https://www.suneung.re.kr/boardCnts/view.do?boardID=1500234&boardSeq=5101282&lev=0&m=0403&s=suneung"
+ }
+]
