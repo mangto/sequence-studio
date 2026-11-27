@@ -325,3 +325,12 @@ table.omr tbody.short tr:first-child>*{border-top:14px solid transparent}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .form input,.form select{width:100%}
+
+/* problem boxes: (가)(나) conditions and 빈칸 추론 derivations */
+.qbox{border:1px solid var(--ink);padding:10px 16px;margin:.6em 0;line-height:2}
+.qblank{display:inline-block;border:1px solid var(--ink);padding:0 8px;margin:0 2px;line-height:1.5;font-size:.92em}
+.a4 .qbox{border-color:#000}
+.tweaks{display:grid;gap:8px;margin-top:8px}
+.tweak{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tweak code{font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tweak code b{color:var(--ink)}

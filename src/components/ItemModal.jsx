@@ -4,7 +4,9 @@ import { examTitle, examShort, T } from '../data/meta.js';
 import { solve, fmt, parseNum } from '../engine/seq.js';
 import { normalizeState } from '../engine/state.js';
 import { near } from '../engine/expr.js';
-import { recTex } from '../engine/text.js';
+import { recTex, eqSegments } from '../engine/text.js';
+import { solveEq, normalizeEq } from '../engine/model.js';
+import { Segments } from './ui.jsx';
 
 const CIRC = '①②③④⑤';
 
@@ -31,7 +33,7 @@ export default function ItemModal({ item, db, onClose, onOpen, toWorkshop, addTo
   if (!item) return null;
   const it = item;
   const run = () => {
-    const r = solve(normalizeState(it.rec));
+    const r = it.model && (!it.rec || it.rec.partial) ? solveEq(normalizeEq(it.model)) : solve(normalizeState(it.rec));
     const exp = expectedValue(it);
     setCheck({ got: r.answer, exp, ok: exp != null && r.answer != null && near(r.answer, exp), n: r.metrics?.count });
   };
@@ -42,7 +44,7 @@ export default function ItemModal({ item, db, onClose, onOpen, toWorkshop, addTo
         {it.pts && <span className="badge">{it.pts}점</span>}
         <span className="badge">{it.format === 'mc' ? '5지선다' : '단답형'}</span>
         <span className="badge">정답 {String(it.answer)}</span>
-        {it.rec && <span className={`badge ${it.rec.partial ? 'warn' : 'ok'}`}>{it.rec.partial ? '제작실 일부 지원' : '제작실로 재현 가능'}</span>}
+        {(it.rec || it.model) && <span className="badge ok">제작실에서 다시 풀기 가능</span>}
         {it.edited && <span className="badge warn">직접 고친 기록</span>}
         {it.user && <span className="badge warn">직접 추가한 기록</span>}
       </div>
@@ -50,14 +52,16 @@ export default function ItemModal({ item, db, onClose, onOpen, toWorkshop, addTo
       <p className="copyright">문항 원문 저작권: 한국교육과정평가원. 개인 연구·수업 준비용으로만 쓰세요.</p>
       <p style={{ fontFamily: 'var(--serif)', fontSize: 16, lineHeight: 1.75, margin: '12px 0 6px' }}><MathText text={it.summary} /></p>
       {it.tags?.length > 0 && <div className="small" style={{ color: 'var(--ink-2)', marginBottom: 10 }}>{it.tags.map((t) => `#${t}`).join('  ')}</div>}
-      {it.rec && (
+      {(it.rec || it.model) && (
         <div className="panel" style={{ margin: '10px 0' }}>
-          <div className="small muted">구조</div>
-          <div style={{ overflowX: 'auto' }}><Tex src={recTex(normalizeState(it.rec))} display /></div>
-          {it.rec.note && <p className="note">{it.rec.note}</p>}
+          <div className="small muted">제작실 모델</div>
+          {it.model && (!it.rec || it.rec.partial)
+            ? <div className="paper" style={{ border: 0, padding: '6px 0', maxWidth: 'none', fontSize: 15.5 }}><Segments segs={eqSegments(normalizeEq(it.model))} /></div>
+            : <div style={{ overflowX: 'auto' }}><Tex src={recTex(normalizeState(it.rec))} display /></div>}
+          {(it.model?.note || it.rec?.note) && <p className="note">{it.model?.note || it.rec?.note}</p>}
           <div className="row">
             <button className="btn primary" onClick={() => toWorkshop({ ...it, title: examShort(it) })}>제작실로 불러오기</button>
-            {!it.rec.partial && <button className="btn" onClick={run}>엔진으로 다시 풀기</button>}
+            <button className="btn" onClick={run}>엔진으로 다시 풀기</button>
             {check && (
               <span className="small" style={{ color: check.ok ? 'var(--ok)' : 'var(--bad)' }}>
                 엔진 {fmt(check.got)}, 정답 {fmt(check.exp)}{check.ok ? ' (일치)' : ' (불일치)'}

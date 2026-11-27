@@ -4,6 +4,7 @@ import { TYPES, T, EXAM_LABEL, TRACK_LABEL, typeColor, examTitle } from '../data
 import { Field, useToast } from '../components/ui.jsx';
 import { downloadJSON } from '../lib/store.js';
 import { normalizeState } from '../engine/state.js';
+import { normalizeEq } from '../engine/model.js';
 
 const EMPTY = { year: 2028, exam: '6', track: '공통', no: 15, pts: 4, format: 'mc', type: 'rec', tags: [], summary: '', answer: '', img: '', ref: '', rec: null };
 
@@ -76,7 +77,7 @@ export default function DataView({ db, user, setUser, mine, setMine, setW, go })
             <tbody>{mine.map((m) => (
               <tr key={m.id}><td>{m.at}</td><td>{m.title}</td><td className="num">{m.answer}</td>
                 <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
-                  <button className="btn ghost" onClick={() => { setW(normalizeState(m.state)); go('work'); }}>제작실에서 열기</button>{' '}
+                  <button className="btn ghost" onClick={() => { setW(m.state?.engine === 'eq' ? normalizeEq(m.state) : normalizeState(m.state)); go('work'); }}>제작실에서 열기</button>{' '}
                   <button className="btn ghost" onClick={() => { if (window.confirm(`“${m.title}”을 지울까요?`)) setMine((a) => a.filter((x) => x.id !== m.id)); }}>지우기</button>
                 </td></tr>
             ))}</tbody></table>

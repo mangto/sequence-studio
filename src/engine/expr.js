@@ -1,7 +1,10 @@
 // Small expression language for recurrences and conditions.
 // Parsed to an AST (no eval), compiled to closures, and printed as TeX.
 
-const FUNCS = new Set(['abs', 'sqrt', 'floor', 'ceil', 'min', 'max', 'log', 'ln', 'log2', 'round', 'pow', 'isq', 'a', 'S', 't']);
+const FUNCS = new Set(['abs', 'sqrt', 'floor', 'ceil', 'min', 'max', 'log', 'ln', 'log2', 'round', 'pow', 'isq', 'a', 'S', 't',
+  'sum', 'prod', 'cnt', 'exists', 'forall', 'if', 'fact', 'num', 'den']);
+// forms whose first argument is a bound variable: sum(k, 1, n, body)
+export const BINDERS = new Set(['sum', 'prod', 'cnt', 'exists', 'forall']);
 const CONSTS = { pi: Math.PI };
 export const EPS = 1e-9;
 
@@ -49,7 +52,7 @@ export function parse(src, { funcs = [] } = {}) {
     if (tok.t === 'num') return { t: 'num', v: tok.v };
     if (tok.t === 'id') {
       const name = tok.v;
-      const isFn = FUNCS.has(name) && (!['a', 'S', 't'].includes(name) || callable.has(name));
+      const isFn = callable.has(name) || (FUNCS.has(name) && !['a', 'S', 't'].includes(name));
       if (isFn && peek() && peek().v === '(') {
         next();
         const args = [];
@@ -95,8 +98,34 @@ export function parse(src, { funcs = [] } = {}) {
 }
 
 // ---------- compile to closure over a scope object
-export function compile(ast, allowedVars) {
+const LOOP_MAX = 200000;
+export function compile(ast, allowedVars, opts = {}) {
   const allowed = new Set(allowedVars);
+  const userFns = new Set(opts.userFns || []);
+  // sum / prod / cnt / exists / forall with a bound variable; body sees a child scope
+  function binder(n) {
+    const [v, loN, hiN, bodyN] = n.args;
+    if (!v || v.t !== 'var' || n.args.length !== 4) throw new Error(`${n.name}(변수, 시작, 끝, 식) 꼴로 쓰세요`);
+    const lo = c(loN), hi = c(hiN);
+    const had = allowed.has(v.name);
+    allowed.add(v.name);
+    const body = c(bodyN);
+    if (!had) allowed.delete(v.name);
+    const k = v.name;
+    const range = (s) => {
+      const L = Math.ceil(snap(lo(s))), H = Math.floor(snap(hi(s)));
+      if (H - L > LOOP_MAX) throw new Error('반복 범위가 너무 큽니다');
+      return [L, H];
+    };
+    switch (n.name) {
+      case 'sum': return (s) => { const [L, H] = range(s); const ch = Object.create(s); let acc = 0; for (let i = L; i <= H; i++) { ch[k] = i; acc += body(ch); } return snap(acc); };
+      case 'prod': return (s) => { const [L, H] = range(s); const ch = Object.create(s); let acc = 1; for (let i = L; i <= H; i++) { ch[k] = i; acc *= body(ch); } return snap(acc); };
+      case 'cnt': return (s) => { const [L, H] = range(s); const ch = Object.create(s); let acc = 0; for (let i = L; i <= H; i++) { ch[k] = i; if (body(ch)) acc++; } return acc; };
+      case 'exists': return (s) => { const [L, H] = range(s); const ch = Object.create(s); for (let i = L; i <= H; i++) { ch[k] = i; if (body(ch)) return true; } return false; };
+      case 'forall': return (s) => { const [L, H] = range(s); const ch = Object.create(s); for (let i = L; i <= H; i++) { ch[k] = i; if (!body(ch)) return false; } return true; };
+    }
+    throw new Error('알 수 없는 반복');
+  }
   function c(n) {
     switch (n.t) {
       case 'num': return () => n.v;
@@ -111,9 +140,19 @@ export function compile(ast, allowedVars) {
         return n.op === '-' ? (s) => -x(s) : (s) => !x(s);
       }
       case 'call': {
+        if (BINDERS.has(n.name) && !userFns.has(n.name)) return binder(n);
+        if (userFns.has(n.name)) {
+          const args = n.args.map(c), nm = n.name;
+          if (args.length === 1) { const [f0] = args; return (s) => s.__f[nm](f0(s)); }
+          return (s) => s.__f[nm](...args.map((f) => f(s)));
+        }
         const args = n.args.map(c);
         const [f0, f1] = args;
         switch (n.name) {
+          case 'if': { const f2 = args[2]; return (s) => (f0(s) ? f1(s) : f2(s)); }
+          case 'fact': return (s) => { let r = 1; for (let i = 2; i <= Math.round(f0(s)); i++) r *= i; return r; };
+          case 'num': return (s) => { const f = toFrac(f0(s), 100000); return f ? Math.abs(f[0]) : NaN; };
+          case 'den': return (s) => { const f = toFrac(f0(s), 100000); return f ? f[1] : NaN; };
           case 'abs': return (s) => Math.abs(f0(s));
           case 'sqrt': return (s) => snap(Math.sqrt(f0(s)));
           case 'floor': return (s) => Math.floor(snap(f0(s)));
@@ -157,12 +196,12 @@ export function compile(ast, allowedVars) {
   return c(ast);
 }
 
-export function compileSrc(src, vars, funcs = []) {
-  return compile(parse(src, { funcs }), vars);
+export function compileSrc(src, vars, funcs = [], userFns = []) {
+  return compile(parse(src, { funcs: [...funcs, ...userFns] }), vars, { userFns });
 }
 
 // ---------- numbers to TeX
-export function toFrac(x, maxDen = 2000) {
+export function toFrac(x, maxDen = 2000, tol = 1e-9) {
   if (!Number.isFinite(x)) return null;
   const sign = x < 0 ? -1 : 1; x = Math.abs(x);
   let h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
@@ -171,16 +210,47 @@ export function toFrac(x, maxDen = 2000) {
     const h2 = a * h1 + h0, k2 = a * k1 + k0;
     if (k2 > maxDen) break;
     h0 = h1; h1 = h2; k0 = k1; k1 = k2;
-    if (Math.abs(x - h1 / k1) < 1e-9) return [sign * h1, k1];
+    if (Math.abs(x - h1 / k1) < tol) return [sign * h1, k1];
     b = 1 / (b - a);
     if (!Number.isFinite(b)) break;
   }
-  return Math.abs(x - h1 / k1) < 1e-9 ? [sign * h1, k1] : null;
+  return k1 && Math.abs(x - h1 / k1) < tol ? [sign * h1, k1] : null;
 }
 export function numTex(v) {
   if (Number.isInteger(v)) return String(v);
   const f = toFrac(v);
   if (f) return (f[0] < 0 ? '-' : '') + `\\frac{${Math.abs(f[0])}}{${f[1]}}`;
+  const s = surd(v);
+  if (s) {
+    const [sg, p, m, q] = s;
+    const top = `${p === 1 ? '' : p}\\sqrt{${m}}`;
+    return (sg < 0 ? '-' : '') + (q === 1 ? top : `\\frac{${top}}{${q}}`);
+  }
+  return String(+v.toPrecision(6));
+}
+
+// v = sign * p * sqrt(m) / q with m square-free, when v^2 is a simple fraction
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+export function surd(v) {
+  if (!Number.isFinite(v) || v === 0) return null;
+  const f = toFrac(v * v, 10000);
+  if (!f || f[0] <= 0) return null;
+  const [num, den] = f;
+  let inner = num * den, out = 1;
+  if (inner > 1e9) return null;
+  for (let k = 2; k * k <= inner; k++) while (inner % (k * k) === 0) { inner /= k * k; out *= k; }
+  if (inner === 1) return null;
+  const g = gcd(out, den);
+  return [v < 0 ? -1 : 1, out / g, inner, den / g];
+}
+// plain-text exact form: 3/4, 3√3, √3/2
+export function niceText(v) {
+  if (!Number.isFinite(v)) return String(v);
+  if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+  const f = toFrac(v);
+  if (f) return `${f[0]}/${f[1]}`;
+  const s = surd(v);
+  if (s) { const [sg, p, m, q] = s; return `${sg < 0 ? '−' : ''}${p === 1 ? '' : p}√${m}${q === 1 ? '' : `/${q}`}`; }
   return String(+v.toPrecision(6));
 }
 
@@ -190,6 +260,11 @@ const REL = { '==': '=', '!=': '\\ne', '<': '<', '<=': '\\le', '>': '>', '>=': '
 
 export function toTex(ast, ctx = {}) {
   const v = (name) => {
+    if (ctx.varTex && name in ctx.varTex) return ctx.varTex[name];
+    if (ctx.eq) {
+      const m = /^([A-Za-z])(\d+)$/.exec(name);
+      return m ? `${m[1]}_{${m[2]}}` : name;
+    }
     if (name === 'a') return ctx.order === 2 ? 'a_{n+1}' : 'a_n';
     if (name === 'b') return 'a_n';
     if (name === 'p') return ctx.param || 'k';
@@ -197,6 +272,7 @@ export function toTex(ast, ctx = {}) {
     if (name === 'y') return 'a_2';
     return name;
   };
+  const seqs = new Set(ctx.seqs || []);
   const prec = (n) => (n.t === 'bin' ? PREC[n.op] : n.t === 'un' ? 7 : 10);
   const startsWithVar = (n) => {
     while (n.t === 'bin' && n.op !== '+' && n.op !== '-') n = n.l;
@@ -213,8 +289,22 @@ export function toTex(ast, ctx = {}) {
       case 'paren': return `\\left(${p(n.x)}\\right)`;
       case 'un': return n.op === '-' ? `-${wrap(n.x, 6)}` : `\\lnot ${wrap(n.x, 7)}`;
       case 'call': {
+        if (BINDERS.has(n.name) && !seqs.has(n.name)) {
+          const [bv, lo, hi, body] = n.args;
+          const k = p(bv), L = p(lo), H = p(hi);
+          switch (n.name) {
+            case 'sum': return `\\sum_{${k}=${L}}^{${H}} ${wrap(body, 6)}`;
+            case 'prod': return `\\prod_{${k}=${L}}^{${H}} ${wrap(body, 6)}`;
+            case 'cnt': return `n\\left(\\left\\{${k}\\,\\middle|\\,${p(body)},\\ ${L}\\le ${k}\\le ${H}\\right\\}\\right)`;
+            case 'exists': return `${p(body)}\\text{인 자연수 }${k}\\text{가 존재한다}`;
+            case 'forall': return `\\text{모든 자연수 }${k}\\text{에 대하여 }${p(body)}`;
+          }
+        }
         const a = n.args.map(p);
+        if (seqs.has(n.name)) return a.length === 1 ? `${n.name}_{${a[0]}}` : `${n.name}\\left(${a.join(', ')}\\right)`;
         switch (n.name) {
+          case 'if': return `\\begin{cases} ${a[1]} & \\left(${a[0]}\\right) \\\\ ${a[2]} & (\\text{그 외}) \\end{cases}`;
+          case 'fact': return `${wrap(n.args[0], 9)}!`;
           case 'abs': return `\\left|${a[0]}\\right|`;
           case 'sqrt': return `\\sqrt{${a[0]}}`;
           case 'floor': return `\\left\\lfloor ${a[0]}\\right\\rfloor`;
@@ -226,12 +316,12 @@ export function toTex(ast, ctx = {}) {
           case 'a': case 't': return `a_{${a[0]}}`;
           case 'S': return `S_{${a[0]}}`;
           case 'isq': return `\\sqrt{${a[0]}}\\text{이 자연수}`;
-          default: return `\\${n.name}\\left(${a.join(', ')}\\right)`;
+          default: return ['min', 'max'].includes(n.name) ? `\\${n.name}\\left(${a.join(', ')}\\right)` : `${n.name}(${a.join(', ')})`;
         }
       }
       case 'bin': {
         const op = n.op;
-        if (op === '/') return `\\frac{${p(n.l)}}{${p(n.r)}}`;
+        if (op === '/') { const un = (x) => (x.t === 'paren' ? x.x : x); return `\\frac{${p(un(n.l))}}{${p(un(n.r))}}`; }
         if (op === '^') return `${wrap(n.l, 9)}^{${p(n.r)}}`;
         if (op === '*') {
           const L = wrap(n.l, 6), R = wrap(n.r, 7);

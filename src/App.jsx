@@ -3,6 +3,8 @@ import BASE from './data/items.json';
 import { examOrder } from './data/meta.js';
 import { useStored } from './lib/store.js';
 import { normalizeState } from './engine/state.js';
+import { MODELS } from './data/models.js';
+import { itemToState } from './views/Workshop.jsx';
 import { PRESETS } from './data/presets.js';
 import { ToastProvider, TipProvider, useToast } from './components/ui.jsx';
 import ItemModal from './components/ItemModal.jsx';
@@ -17,6 +19,14 @@ const ROUTES = [
   ['atlas', '기출 지도'], ['library', '문항 탐색'], ['analysis', '분석'],
   ['work', '제작실'], ['sheet', '시험지'], ['data', '데이터'],
 ];
+
+// every past item carries the workshop model that re-creates it
+const BASE_FULL = BASE.map((i) => {
+  const m = MODELS[i.id];
+  if (!m) return i;
+  const { ch, ...model } = m;
+  return { ...i, model, choices: i.choices || (ch ? ch.map(String) : undefined) };
+});
 
 export function mergeDB(base, user) {
   const map = new Map(base.map((i) => [i.id, i]));
@@ -38,7 +48,7 @@ function Shell() {
   const [route, go] = useRoute();
   const toast = useToast();
   const [user, setUser] = useStored('seq2.user', { edits: {}, added: [], hidden: [] });
-  const db = useMemo(() => mergeDB(BASE, user), [user]);
+  const db = useMemo(() => mergeDB(BASE_FULL, user), [user]);
   const [mine, setMine] = useStored('seq2.mine', []);
   const [sheet, setSheet] = useStored('seq2.sheet', { title: '수열 연습', start: 1, entries: [], showKey: true });
   const [W, setW] = useStored('seq2.work', () => normalizeState(PRESETS[0].rec, { title: PRESETS[0].name }));
@@ -46,7 +56,7 @@ function Shell() {
   const openItem = db.find((i) => i.id === openId);
 
   const toWorkshop = useCallback((it) => {
-    setW(normalizeState(it.rec, { title: it.title || it.id, qno: it.no || 15, qpts: String(it.pts || 4), qfmt: it.format || 'mc', sourceId: it.id }));
+    setW(itemToState(it));
     setOpenId(null);
     go('work');
     toast('제작실에 불러왔습니다');
@@ -58,7 +68,7 @@ function Shell() {
   }, [setSheet, toast]);
 
   const ctx = { db, user, setUser, mine, setMine, sheet, setSheet, W, setW, open: setOpenId, toWorkshop, addToSheet, go };
-  const checked = db.filter((i) => i.rec && !i.rec.partial).length;
+  const checked = db.filter((i) => (i.rec && !i.rec.partial) || i.model).length;
 
   return (
     <>

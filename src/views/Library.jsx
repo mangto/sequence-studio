@@ -14,7 +14,7 @@ export default function Library({ db, open, addToSheet }) {
   const list = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     let r = db.filter((i) => f.eras.includes(eraOf(i.year)) && f.exams.includes(i.exam) && f.types.includes(i.type)
-      && (i.pts == null || f.pts.includes(i.pts)) && (f.fmt === 'all' || i.format === f.fmt) && (!f.recOnly || i.rec));
+      && (i.pts == null || f.pts.includes(i.pts)) && (f.fmt === 'all' || i.format === f.fmt) );
     if (q) r = r.filter((i) => `${examTitle(i)} ${i.summary} ${(i.tags || []).join(' ')} ${T[i.type]?.name}`.toLowerCase().includes(q));
     if (f.sort === 'new') r = [...r].reverse();
     if (f.sort === 'no') r = [...r].sort((a, b) => a.no - b.no);
@@ -49,7 +49,6 @@ export default function Library({ db, open, addToSheet }) {
           <select value={f.fmt} onChange={(e) => set('fmt', e.target.value)} aria-label="형식">
             <option value="all">5지선다와 단답형</option><option value="mc">5지선다만</option><option value="sa">단답형만</option>
           </select>
-          <label className="small"><input type="checkbox" checked={f.recOnly} onChange={(e) => set('recOnly', e.target.checked)} /> 제작실로 재현 가능한 문항만</label>
         </fieldset>
         {tagCounts.length > 0 && (
           <fieldset><legend>자주 나온 태그</legend>
@@ -75,7 +74,6 @@ export default function Library({ db, open, addToSheet }) {
               </div>
               <div className="badges" style={{ margin: 0 }}>
                 <span className="badge"><span className="sw" style={{ background: typeColor(i.type) }} />{T[i.type]?.name}</span>
-                {i.rec && <span className="badge ok">재현 가능</span>}
                 <span className="badge">정답 {String(i.answer)}</span>
               </div>
               {i.img && <div className="thumb"><img className="item-img" src={i.img} alt="" loading="lazy" /></div>}

@@ -18,7 +18,13 @@ export function MathText({ text }) {
 }
 
 export function Segments({ segs }) {
-  return segs.map(([k, v], i) => (k === 't' ? <React.Fragment key={i}>{v}</React.Fragment> : <Tex key={i} src={v} display={k === 'd'} />));
+  return segs.map(([k, v], i) => {
+    if (k === 't') return <React.Fragment key={i}>{v}</React.Fragment>;
+    if (k === 'br') return <br key={i} />;
+    if (k === 'blank') return <span key={i} className="qblank">({v})</span>;
+    if (k === 'box') return <div key={i} className="qbox">{v.map((line, j) => <div key={j}><Segments segs={line} /></div>)}</div>;
+    return <Tex key={i} src={v} display={k === 'd'} />;
+  });
 }
 
 export function TypeDot({ type, size = 10 }) {

@@ -1,5 +1,5 @@
 // Sequence model: build, simulate, search, aggregate.
-import { compileSrc, near, snap, toFrac } from './expr.js';
+import { compileSrc, near, snap, toFrac, niceText } from './expr.js';
 
 export const DOMAINS = { nat: '자연수', int: '정수', real: '실수' };
 export const MODES = { cond: '조건 분기', choice: '갈래 선택', index: '첨자 규칙' };
@@ -29,8 +29,7 @@ export function fmt(v) {
   if (typeof v === 'string') return v;
   if (!Number.isFinite(v)) return v > 0 ? '∞' : '−∞';
   if (isInt(v)) { const r = Math.round(v); return Math.abs(r) >= 1e12 ? r.toExponential(4) : String(r); }
-  const f = toFrac(v);
-  return f ? `${f[0]}/${f[1]}` : String(+v.toPrecision(6));
+  return niceText(v);
 }
 export function parseNum(s) {
   if (typeof s === 'number') return s;

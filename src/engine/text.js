@@ -151,6 +151,10 @@ export function problemSegments(st, info = {}) {
   }
   if (!fixed) segs.push(...condPhrase(st));
   segs.push(...askPhrase(st, info.single));
+  return finishSa(st, segs);
+}
+
+function finishSa(st, segs) {
   if (st.qfmt === 'sa') {
     const last = segs[segs.length - 1];
     if (last && last[0] === 't') last[1] = last[1].replace(/은\?$/, '을 구하시오.').replace(/는\?$/, '를 구하시오.');
@@ -159,10 +163,131 @@ export function problemSegments(st, info = {}) {
 }
 
 export function segmentsToLatex(segs, pts, choices) {
-  let s = '\\item ';
-  for (const [k, v] of segs) s += k === 't' ? v : k === 'm' ? `$${v}$` : `\n\\[ ${v} \\]\n`;
+  const one = ([k, v]) => {
+    if (k === 't') return v;
+    if (k === 'm') return `$${v}$`;
+    if (k === 'd') return `\n\\[ ${v} \\]\n`;
+    if (k === 'br') return '\\\\\n';
+    if (k === 'blank') return `\\fbox{(${v})}`;
+    if (k === 'box') return `\n\\begin{center}\\fbox{\\parbox{0.9\\linewidth}{${v.map((line) => line.map(one).join('')).join('\\\\\n')}}}\\end{center}\n`;
+    return '';
+  };
+  let s = '\\item ' + segs.map(one).join('');
   s += ` [${pts}점]`;
   if (choices) s += '\n\n' + choices.map((c, i) => `${'①②③④⑤'[i]}~$${numTex(c.v)}$`).join(' \\qquad ');
   return s;
 }
 export { texToHwp };
+
+// ---------- rich text: plain text with $inline$, $$display$$, [가] blanks and line breaks
+export function richSegments(text) {
+  const out = [];
+  const src = String(text || '');
+  const boxed = (m) => m.replace(/\[(가|나|다|라|마)\]/g, (_, l) => `\\boxed{\\,(\\text{${l}})\\,}`);
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+)\$|\[(가|나|다|라|마)\]|\n/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) out.push(['t', src.slice(last, m.index)]);
+    if (m[1] !== undefined) out.push(['d', boxed(m[1])]);
+    else if (m[2] !== undefined) out.push(['m', boxed(m[2])]);
+    else if (m[3] !== undefined) out.push(['blank', m[3]]);
+    else out.push(['br', '']);
+    last = re.lastIndex;
+  }
+  if (last < src.length) out.push(['t', src.slice(last)]);
+  return out;
+}
+
+// ---------- 조건식 모델 problem text
+// simple conditions that read better folded into the opening phrase
+const ABSORB = {
+  'a1>0': '모든 항이 양수', 'r>0': '공비가 양수', 'd>0': '공차가 양수',
+  'd!=0': '공차가 0이 아님', 'r!=0': '공비가 0이 아님', 'a1!=0': '첫째항이 0이 아님',
+};
+// ["첫째항이 2", "공차가 0이 아님"] -> "첫째항이 2이고 공차가 0이 아닌 "
+function joinFacts(list) {
+  if (!list.length) return '';
+  const lastForm = (f) => (f.endsWith('아님') ? f.slice(0, -2) + '아닌' : f.endsWith('$') ? `${f}인` : `${f}인`);
+  const midForm = (f) => (f.endsWith('아님') ? f.slice(0, -2) + '아니고' : `${f}이고`);
+  return list.map((f, i) => (i === list.length - 1 ? lastForm(f) : midForm(f))).join(' ') + ' ';
+}
+function texNum(s) { const v = parseNum(s); return Number.isFinite(v) ? numTex(v) : String(s); }
+
+export function eqSegments(M) {
+  const segs = [];
+  const T = (t) => segs.push(['t', t]);
+  const defNames = M.defs.map((d) => d.name).filter(Boolean);
+  // sequences print as a_n; other functions (f, g in 빈칸 추론) keep f(n)
+  const ctx = { eq: true, seqs: defNames.filter((n) => /^[abcdSTAB]$/.test(n)) };
+  const tex = (src) => srcToTex(src, ctx, defNames);
+  const key = (e) => String(e).replace(/\s+/g, '');
+  const isTpl = M.template === 'ap' || M.template === 'gp';
+  const absorbed = isTpl ? M.conds.filter((c) => !c.tex && ABSORB[key(c.expr)]) : [];
+  const shown = M.conds.filter((c) => !c.hide && String(c.expr).trim() && !absorbed.includes(c));
+  const uses = (s) => [...shown.map((c) => c.expr + c.tex), M.target].some((x) => String(x).includes(s));
+
+  if (M.template === 'blank') {
+    segs.push(...richSegments(M.intro || '다음은 일반항 $a_n$을 구하는 과정이다.'));
+    segs.push(['box', [M.derivation ? richSegments(M.derivation) : [['t', '(빈칸이 들어간 풀이 과정을 ‘문제 문장’ 단계의 풀이 과정 칸에 적으세요.)']]]]);
+    if (M.outro) segs.push(...richSegments(M.outro));
+    else {
+      const labels = M.blanks.map((b) => `(${b.label})`).join(', ');
+      const fnDefs = new Set(M.defs.filter((d) => d.arg).map((d) => d.name));
+      const names = M.blanks.map((b, i) => (fnDefs.has(b.def) ? `${b.def}(n)` : 'pqrst'[i]));
+      T(`위의 ${labels}에 알맞은 것을 각각 `);
+      names.forEach((n, i) => { segs.push(['m', n]); if (i < names.length - 1) T(', '); });
+      T(names.length && names[names.length - 1].endsWith(')') ? '이라 할 때, ' : '라 할 때, ');
+      segs.push(['m', M.targetTex || tex(M.target)]);
+      T('의 값은?');
+    }
+    return finishSa(M, segs);
+  }
+
+  // opening sentence
+  if (M.intro) segs.push(...richSegments(M.intro), ['t', ' ']);
+  else if (isTpl) {
+    const u = Object.fromEntries(M.unknowns.map((x) => [x.name, x]));
+    const kind = M.template === 'ap' ? '등차' : '등비';
+    const step = M.template === 'ap' ? 'd' : 'r', word = M.template === 'ap' ? '공차' : '공비';
+    const list = [];
+    if (u.a1?.dom === 'fix') list.push(`첫째항이 $${texNum(u.a1.value)}$`);
+    if (u[step]?.dom === 'fix') list.push(`${word}가 $${texNum(u[step].value)}$`);
+    else if (u[step]?.dom === 'N') list.push(`${word}가 자연수`);
+    list.push(...absorbed.map((c) => ABSORB[key(c.expr)]));
+    const facts = joinFacts(list);
+    if (uses('S(')) segs.push(...richSegments(`${facts}${kind}수열 $\\{a_n\\}$의 첫째항부터 제$n$항까지의 합을 $S_n$이라 하자.`), ['t', ' ']);
+    else segs.push(...richSegments(`${facts}${kind}수열 $\\{a_n\\}$에 대하여`));
+  } else if (M.template === 'sn') {
+    const S = M.defs.find((d) => d.name === 'S');
+    segs.push(...richSegments(`수열 $\\{a_n\\}$의 첫째항부터 제$n$항까지의 합 $S_n$이 $S_n=${S ? srcToTex(S.expr, ctx, defNames) : ''}$일 때,`), ['t', ' ']);
+  } else if (M.template === 'sum') {
+    segs.push(...richSegments(shown.some((c) => /b_/.test(c.tex)) ? '두 수열 $\\{a_n\\}$, $\\{b_n\\}$에 대하여' : '수열 $\\{a_n\\}$에 대하여'));
+  } else segs.push(...richSegments('수열 $\\{a_n\\}$이 다음 조건을 만족시킨다.'));
+
+  // conditions: one display line, or a (가)(나) box when there are several or they are wordy
+  const cTex = (c) => c.tex || tex(c.expr);
+  const long = shown.some((c) => /\\text/.test(cTex(c)) || cTex(c).length > 70);
+  if (shown.length && (M.box || shown.length >= 3 || long)) {
+    segs.push(['box', shown.map((c, i) => [['t', shown.length > 1 ? `(${'가나다라마바사'[i]}) ` : ''], ['m', cTex(c)]])]);
+  } else if (shown.length) segs.push(['d', shown.map(cTex).join(',\\quad ')]);
+
+  // question
+  if (M.outro) segs.push(...richSegments(M.outro));
+  else {
+    if (shown.length) T(segs[segs.length - 1][0] === 'box' ? '위 조건을 만족시킬 때, ' : '일 때, ');
+    const Tt = M.targetTex || tex(M.target);
+    const unk = M.unknowns.find((x) => x.name === key(M.target));
+    const kindWord = unk ? ({ N: '자연수 ', Z: '정수 ' }[unk.dom] || '') : '';
+    const P = {
+      value: [['m', Tt], ['t', '의 값은?']],
+      sum: [['t', `모든 ${kindWord}`], ['m', Tt], ['t', '의 값의 합은?']],
+      product: [['t', `모든 ${kindWord}`], ['m', Tt], ['t', '의 값의 곱은?']],
+      sumsq: [['t', '서로 다른 모든 '], ['m', Tt], ['t', '에 대하여 '], ['m', `${Tt}^2`], ['t', '의 값의 합은?']],
+      max: [['m', Tt], ['t', '의 최댓값은?']], min: [['m', Tt], ['t', '의 최솟값은?']],
+      maxPlusMin: [['m', Tt], ['t', '의 최댓값과 최솟값의 합은?']],
+      count: [['m', Tt], ['t', '의 개수는?']],
+    }[M.ask] || [['m', Tt], ['t', '의 값은?']];
+    segs.push(...P);
+  }
+  return finishSa(M, segs);
+}

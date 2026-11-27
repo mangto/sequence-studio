@@ -95,14 +95,13 @@ export default function Atlas({ db, open, toWorkshop }) {
               <TypeBadge type={selItem.type} />
               {selItem.pts && <span className="badge">{selItem.pts}점</span>}
               <span className="badge">정답 {String(selItem.answer)}</span>
-              {selItem.rec && <span className="badge ok">제작실 재현</span>}
             </div>
             {selItem.img && <img className="item-img" src={selItem.img} alt={`${examTitle(selItem)} 원문`} />}
             <p className="sum" style={{ marginTop: 10 }}><MathText text={selItem.summary} /></p>
             <div className="tags">{selItem.tags.map((t) => `#${t}`).join('  ')}</div>
             <div className="row" style={{ marginTop: 14 }}>
               <button className="btn" onClick={() => open(selItem.id)}>자세히 보기</button>
-              {selItem.rec && <button className="btn primary" onClick={() => toWorkshop(selItem)}>제작실로 불러오기</button>}
+              <button className="btn primary" onClick={() => toWorkshop(selItem)}>제작실로 불러오기</button>
             </div>
           </>
         ) : (

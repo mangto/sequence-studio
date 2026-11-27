@@ -4,7 +4,10 @@ import { normalizeState } from '../engine/state.js';
 import { texToHwp, numTex } from '../engine/expr.js';
 import { recTex, condTex, problemSegments, segmentsToLatex } from '../engine/text.js';
 import { PRESETS } from '../data/presets.js';
-import { examShort } from '../data/meta.js';
+import { examShort, T as TYPE_META } from '../data/meta.js';
+import { TEMPLATES, normalizeEq } from '../engine/model.js';
+import EqWorkshop from './EqWorkshop.jsx';
+const T_NAME = Object.fromEntries(Object.entries(TYPE_META).map(([k, v]) => [k, v.glyph]));
 import { Tex, Segments, Flags, useToast } from '../components/ui.jsx';
 import { Choice, Stepper, ExprInput, Step } from '../components/controls.jsx';
 import { copyText, uid, useStored } from '../lib/store.js';
@@ -41,7 +44,64 @@ function Shape({ i, size = 12, x = 0, y = 0, color = 'currentColor' }) {
 }
 const ShapeIcon = ({ i, size = 16 }) => <svg width={size} height={size} aria-hidden="true" style={{ flex: 'none' }}><Shape i={i} size={size} x={size / 2} y={size / 2} /></svg>;
 
-export default function Workshop({ W, setW, db, open, setMine, addToSheet }) {
+// ---------------- shared top bar: load a past item, a recurrence structure, or a blank 조건식 template
+const EQ_STARTERS = {
+  ap: { conds: ['a(2)==6', 'a(4)+a(6)==36'], target: 'a(10)' },
+  gp: { conds: ['r>0', 'a(1)==3', 'a(5)==48'], target: 'a(3)' },
+  sn: { conds: [], target: 'cnt(n,1,100,a(n)<0)', targetTex: 'a_n<0\\text{인 자연수 }n\\text{의 개수}' },
+  sum: { conds: [{ expr: 'A+2B==45', tex: '\\sum_{k=1}^{10}(a_k+2b_k)=45' }, { expr: 'A-B==3', tex: '\\sum_{k=1}^{10}(a_k-b_k)=3' }], target: 'B', targetTex: '\\sum_{k=1}^{10}b_k' },
+  free: { conds: [], target: 'a(10)' },
+  blank: { target: 'f(5)+g(10)', blanks: [{ label: '가', def: 'f' }, { label: '나', def: 'g' }],
+    intro: '수열 $\\{a_n\\}$은 $a_1=2$이고 $b_n=a_n-2^n$을 만족시킨다. 다음은 일반항을 구하는 과정이다.',
+    derivation: '$b_{n+1}=b_n+$[가]$\\ (n\\ge1)$이고, $b_1=0$이므로 $b_n=$[나]이다.' },
+};
+export function itemToState(it) {
+  const extra = { title: examShort(it), qno: it.no, qpts: String(it.pts), qfmt: it.format, sourceId: it.id };
+  if (it.model && (!it.rec || it.rec.partial)) return normalizeEq(it.model, extra);
+  return normalizeState(it.rec, extra);
+}
+export function WorkshopBar({ W, setW, db, open }) {
+  const toast = useToast();
+  const src = W.sourceId && db.find((i) => i.id === W.sourceId);
+  const years = [...new Set(db.filter((i) => i.rec || i.model).map((i) => i.year))].sort((a, b) => b - a);
+  const load = (v) => {
+    if (!v) return;
+    const [kind, key] = v.split(':');
+    if (kind === 'p') { const p = PRESETS[+key]; setW(normalizeState(p.rec, { title: p.name })); }
+    else if (kind === 'e') { const t = TEMPLATES[key]; setW(normalizeEq({ template: key, unknowns: t.unknowns, defs: t.defs, ...EQ_STARTERS[key] }, { title: `새 ${t.name} 문항` })); }
+    else { const it = db.find((i) => i.id === key); if (it) setW(itemToState(it)); }
+    toast('불러왔습니다');
+  };
+  return (
+    <>
+      <div className="ws-bar">
+        <label className="ws-load">
+          <span>불러오기</span>
+          <select value="" onChange={(e) => load(e.target.value)} aria-label="기출, 기본 구조, 새 문항 틀 불러오기">
+            <option value="">기출 172문항, 기본 구조, 새 문항 틀 고르기…</option>
+            <optgroup label="새로 만들기 (조건식)">{Object.entries(TEMPLATES).map(([k, t]) => <option key={k} value={`e:${k}`}>새 {t.name} 문항</option>)}</optgroup>
+            <optgroup label="새로 만들기 (점화식 탐색)">{PRESETS.map((p, i) => <option key={i} value={`p:${i}`}>{p.name}</option>)}</optgroup>
+            {years.map((y) => (
+              <optgroup key={y} label={`${y}학년도 기출`}>
+                {db.filter((i) => i.year === y && (i.rec || i.model)).reverse().map((i) => <option key={i.id} value={`k:${i.id}`}>{examShort(i)}번 {T_NAME[i.type] || ''}: {i.tags.slice(0, 2).join(', ')}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <input className="ws-title" type="text" value={W.title || ''} onChange={(e) => setW((w) => ({ ...w, title: e.target.value }))} aria-label="작업 이름" placeholder="작업 이름" />
+        <span className="badge">{W.engine === 'eq' ? `조건식: ${TEMPLATES[W.template]?.name || ''}` : '점화식 탐색'}</span>
+        {src && <button type="button" className="btn ghost" onClick={() => open(src.id)}>{examShort(src)}번 원문</button>}
+      </div>
+      {W.note && <p className="note">{W.note}</p>}
+    </>
+  );
+}
+
+export default function Workshop(props) {
+  return props.W.engine === 'eq' ? <EqWorkshop {...props} /> : <RecWorkshop {...props} />;
+}
+
+function RecWorkshop({ W, setW, db, open, setMine, addToSheet }) {
   const toast = useToast();
   const [pane, setPane] = useStored('seq2.workPane', 'graph');
   const [steps, setSteps] = useStored('seq2.workSteps', [1, 3]);
@@ -53,19 +113,10 @@ export default function Workshop({ W, setW, db, open, setMine, addToSheet }) {
   const setCond = (patch) => setW((w) => ({ ...w, cond: { ...w.cond, ...patch } }));
   const setPiece = (i, patch) => setW((w) => ({ ...w, pieces: w.pieces.map((p, j) => (j === i ? { ...p, ...patch } : p)) }));
   const toggle = (n) => setSteps((s) => (s.includes(n) ? s.filter((x) => x !== n) : [...s, n]));
-  const recItems = db.filter((i) => i.rec);
-  const src = W.sourceId && db.find((i) => i.id === W.sourceId);
   const fixed = W.cond.kind === 'fixed';
   const ctx = { order: W.mode === 'index' ? 1 : W.order, param: W.paramSym || 'k' };
   const errs = result.model?.errs;
 
-  const load = (v) => {
-    if (!v) return;
-    const [kind, key] = v.split(':');
-    if (kind === 'p') { const p = PRESETS[+key]; setW(normalizeState(p.rec, { title: p.name })); }
-    else { const it = db.find((i) => i.id === key); if (it) setW(normalizeState(it.rec, { title: examShort(it), qno: it.no, qpts: String(it.pts), qfmt: it.format, sourceId: it.id })); }
-    toast('불러왔습니다');
-  };
   const save = (alsoSheet) => {
     if (result.answer == null) { toast('정답이 없는 문항은 저장하지 않습니다'); return; }
     const segs = problemSegments(D, { single: result.values?.length === 1 });
@@ -84,20 +135,7 @@ export default function Workshop({ W, setW, db, open, setMine, addToSheet }) {
 
   return (
     <div className="ws">
-      <div className="ws-bar">
-        <label className="ws-load">
-          <span>불러오기</span>
-          <select value="" onChange={(e) => load(e.target.value)} aria-label="기출이나 기본 구조 불러오기">
-            <option value="">기출이나 기본 구조 고르기…</option>
-            <optgroup label="기출 (제작실 재현)">{recItems.map((i) => <option key={i.id} value={`k:${i.id}`}>{examShort(i)}번: {i.tags.slice(0, 2).join(', ')}</option>)}</optgroup>
-            <optgroup label="기본 구조">{PRESETS.map((p, i) => <option key={i} value={`p:${i}`}>{p.name}</option>)}</optgroup>
-          </select>
-        </label>
-        <input className="ws-title" type="text" value={W.title || ''} onChange={(e) => set({ title: e.target.value })} aria-label="작업 이름" placeholder="작업 이름" />
-        {src && <button type="button" className="btn ghost" onClick={() => open(src.id)}>{examShort(src)}번 원문</button>}
-      </div>
-      {W.note && <p className="note">{W.note}</p>}
-
+      <WorkshopBar W={W} setW={setW} db={db} open={open} />
       <div className="work">
         <form className="editor" onSubmit={(e) => e.preventDefault()}>
           <Step n={1} title="점화식" summary={sum1} open={steps.includes(1)} onToggle={() => toggle(1)}>
@@ -530,10 +568,15 @@ function SolutionsPane({ D, result }) {
 // ---------------- paper
 const CIRC = '①②③④⑤';
 function PaperPane({ D, result, choices, onSave }) {
-  const toast = useToast();
   const segs = problemSegments(D, { single: result.values?.length === 1 });
+  return <PaperView segs={segs} D={D} result={result} choices={choices} onSave={onSave} />;
+}
+// math pieces anywhere in the problem, including inside boxes
+const mathPieces = (segs) => segs.flatMap((s) => (s[0] === 'box' ? s[1].flatMap(mathPieces) : s[0] === 'm' || s[0] === 'd' ? [s] : []));
+export function PaperView({ segs, D, result, choices, onSave }) {
+  const toast = useToast();
   const latex = segmentsToLatex(segs, D.qpts, choices);
-  const maths = segs.filter((s) => s[0] !== 't');
+  const maths = mathPieces(segs);
   return (
     <div>
       <div className="paper">
